@@ -127,6 +127,7 @@ $('load').onclick = () => {
   try { const j = JSON.parse($('paste').value); load({ t: j.ticket, s: j.signature, k: j.station, c: j.cluster || 'devnet' }); }
   catch (e) { verdict('bad', '!', 'Not a valid receipt', e.message); }
 };
+addEventListener('hashchange', () => location.reload()); // mở phiếu khác trong cùng tab
 if (location.hash.length > 1) { try { load(JSON.parse(fromB64url(location.hash.slice(1)))); } catch (e) { verdict('bad', '!', 'Unreadable QR link', e.message); } }
 </script>
 </body>
