@@ -1,6 +1,7 @@
 node_modules/
 .keys/
 receipts/
-pitch/build/
 pitch/*.mp4
 .DS_Store
+pitch/film/build/
+pitch/film/*.log

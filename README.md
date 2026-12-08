@@ -30,6 +30,8 @@ WP_VERIFY_URL=https://ngothanhcanh.github.io/weighproof/verify.html node cli.js 
 node scripts/demo-site.cjs                    # rebuild docs/index.html (GitHub Pages)
 ```
 
+**Demo video:** `node pitch/film/build.cjs` renders `pitch/WeighProof-demo.mp4` (motion graphics drawn in `pitch/film/film.html`, frame-by-frame; Vietnamese narration with a synthesized voice, VI + EN subtitles). Download it from the [release](https://github.com/ngothanhcanh/weighproof/releases/tag/v0.1.0).
+
 **Live demo:** https://ngothanhcanh.github.io/weighproof/ — scan or open a ticket, then edit a field to see it fail.
 All sample tickets are simulated (no real company data).
 

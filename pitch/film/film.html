@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>WeighProof — film</title>
+<style>
+  :root { --bg:#08140f; --bg2:#0e2219; --ink:#f2f7f4; --mute:#9db5a8; --green:#22c55e; --mint:#4ade80; --deep:#14532d; --red:#ef4444; --amber:#fbbf24; --sol1:#9945ff; --sol2:#14f195; --paper:#fbfaf6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); }
+  body { font-family:-apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  #bg { position:absolute; inset:0; background:radial-gradient(1200px 700px at 30% 20%, #123526 0%, transparent 70%), radial-gradient(900px 600px at 85% 90%, #0f2e3a 0%, transparent 70%), linear-gradient(160deg, #08140f, #0b1c15); }
+  #grid { position:absolute; inset:-80px; background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size:80px 80px; }
+  .scene { position:absolute; inset:0; display:none; will-change:opacity, transform; }
+  .abs { position:absolute; }
+  .center { display:flex; align-items:center; justify-content:center; }
+  /* nhãn chương */
+  #chapter { position:absolute; left:48px; top:34px; display:flex; align-items:center; gap:16px; padding:10px 22px; border-radius:999px; background:rgba(4,10,8,.78); border:1px solid rgba(255,255,255,.08); }
+  #chapter .dot { width:14px; height:14px; border-radius:50%; background:var(--mint); box-shadow:0 0 18px var(--mint); }
+  #chapter b { font-size:30px; font-weight:700; letter-spacing:.01em; }
+  #chapter span { font-size:22px; color:var(--mute); }
+  #mark { position:absolute; right:48px; top:40px; font-size:19px; color:var(--mute); letter-spacing:.02em; padding:8px 18px; border-radius:999px; background:rgba(4,10,8,.7); }
+  /* phụ đề */
+  #subs { position:absolute; left:50%; bottom:54px; transform:translateX(-50%); width:1720px; text-align:center; }
+  #subs .box { display:inline-block; background:rgba(4,10,8,.82); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:16px 30px 18px; box-shadow:0 12px 40px rgba(0,0,0,.35); }
+  #subs .vi { font-size:35px; line-height:1.3; font-weight:600; color:#fff; }
+  #subs .en { font-size:25px; line-height:1.35; color:#a7dcbd; margin-top:6px; }
+  #bar { position:absolute; left:0; bottom:0; height:6px; background:linear-gradient(90deg, var(--green), var(--mint)); box-shadow:0 0 14px var(--mint); }
+  /* chung */
+  .h1 { font-size:150px; font-weight:800; letter-spacing:-.03em; }
+  .h1 em { font-style:normal; color:var(--mint); }
+  .tag { font-size:24px; color:var(--mute); }
+  .pill { display:inline-flex; align-items:center; gap:12px; padding:12px 24px; border-radius:999px; font-size:28px; font-weight:700; white-space:nowrap; }
+  .pill.ok { background:rgba(34,197,94,.16); color:var(--mint); border:2px solid rgba(74,222,128,.55); }
+  .pill.bad { background:rgba(239,68,68,.16); color:#fca5a5; border:2px solid rgba(239,68,68,.6); }
+  .pill.amb { background:rgba(251,191,36,.14); color:var(--amber); border:2px solid rgba(251,191,36,.55); }
+  .glass { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:24px; }
+  .bi { font-size:20px; color:var(--mute); margin-top:6px; }
+  /* bàn cân + đồng hồ */
+  .ground { position:absolute; left:0; right:0; top:716px; height:3px; background:rgba(255,255,255,.12); }
+  .scale { position:absolute; left:540px; top:700px; width:720px; height:30px; border-radius:6px; background:linear-gradient(#5b6b64, #3a4641); box-shadow:0 10px 30px rgba(0,0,0,.4); }
+  .scale::before, .scale::after { content:""; position:absolute; top:0; width:60px; height:30px; background:repeating-linear-gradient(45deg, #fbbf24 0 14px, #1f2937 14px 28px); border-radius:6px; }
+  .scale::before { left:0; } .scale::after { right:0; }
+  .scale i { position:absolute; left:80px; right:80px; top:9px; font:600 13px/1 Menlo, monospace; color:#cfe0d8; letter-spacing:.4em; text-align:center; font-style:normal; }
+  .term { position:absolute; left:1340px; top:330px; width:330px; }
+  .term .scr { height:150px; border-radius:18px; background:#120807; border:4px solid #2b3a34; box-shadow:0 0 0 2px #0b0f0d, 0 20px 50px rgba(0,0,0,.5); display:flex; flex-direction:column; align-items:flex-end; justify-content:center; padding:0 26px; }
+  .term .num { font:700 64px/1 Menlo, "SF Mono", monospace; color:#ff6b3d; text-shadow:0 0 18px rgba(255,107,61,.75); letter-spacing:.02em; }
+  .term .unit { font:600 18px/1 Menlo, monospace; color:#ff9a76; margin-top:8px; }
+  .term .pole { width:18px; height:240px; margin:0 auto; background:linear-gradient(90deg, #4b5a53, #2c3631); }
+  .term .lab { position:absolute; left:0; right:0; top:-46px; text-align:center; font-size:22px; font-weight:700; color:var(--amber); letter-spacing:.08em; }
+  .truck { position:absolute; top:444px; left:0; width:640px; height:260px; }
+  /* bước quy trình */
+  .steps { position:absolute; left:170px; right:170px; top:130px; display:flex; gap:22px; }
+  .step { flex:1; display:flex; align-items:center; gap:16px; padding:16px 20px; border-radius:18px; background:rgba(255,255,255,.04); border:2px solid rgba(255,255,255,.1); }
+  .step .n { flex:0 0 46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; background:rgba(255,255,255,.1); }
+  .step b { display:block; font-size:25px; } .step span { display:block; font-size:18px; color:var(--mute); }
+  .step.on { border-color:var(--mint); background:rgba(34,197,94,.14); box-shadow:0 0 30px rgba(74,222,128,.25); }
+  .step.on .n { background:var(--green); color:#04120a; }
+  .step.done .n { background:var(--deep); color:var(--mint); }
+  /* phiếu giấy */
+  .ticket { background:var(--paper); color:#1c2321; border-radius:14px; padding:26px 30px; box-shadow:0 24px 60px rgba(0,0,0,.45); font-size:22px; }
+  .ticket h4 { text-align:center; letter-spacing:.14em; font-size:21px; margin-bottom:14px; color:#14532d; }
+  .ticket table { width:100%; border-collapse:collapse; }
+  .ticket td { padding:6px 0; border-bottom:1px dashed #cfd8d3; }
+  .ticket td:last-child { text-align:right; font-weight:700; font-family:Menlo, monospace; }
+  /* màn hình máy tính */
+  .monitor { position:absolute; left:170px; top:170px; width:980px; }
+  .monitor .bez { background:#1b2521; border-radius:22px; padding:22px; box-shadow:0 30px 80px rgba(0,0,0,.55); border:2px solid #2d3a35; }
+  .monitor .scr { background:#f4f7f5; border-radius:10px; color:#1c2321; padding:24px 26px; height:470px; }
+  .monitor .stand { width:200px; height:60px; margin:0 auto; background:linear-gradient(#2a3530, #1a221f); clip-path:polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+  .monitor h5 { font-size:24px; margin-bottom:16px; display:flex; justify-content:space-between; color:#14532d; }
+  .monitor table { width:100%; border-collapse:collapse; font-size:22px; }
+  .monitor th { text-align:left; font-size:17px; color:#6b7a74; font-weight:600; padding:8px 10px; border-bottom:2px solid #d5ddd9; }
+  .monitor td { padding:14px 10px; border-bottom:1px solid #e3e8e5; font-family:Menlo, monospace; }
+  .monitor td.cell { position:relative; font-weight:700; }
+  .person { position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; width:170px; }
+  .person .av { width:110px; height:110px; border-radius:50%; background:rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.18); display:flex; align-items:flex-end; justify-content:center; overflow:hidden; position:relative; }
+  .person .q { position:absolute; top:-34px; right:14px; font-size:54px; font-weight:900; color:var(--amber); text-shadow:0 0 20px rgba(251,191,36,.6); }
+  .person b { font-size:22px; } .person span { font-size:17px; color:var(--mute); }
+  /* trình duyệt */
+  .browser { position:absolute; left:320px; top:112px; width:1280px; border-radius:16px; overflow:hidden; box-shadow:0 30px 90px rgba(0,0,0,.6); border:1px solid rgba(255,255,255,.12); background:#fff; }
+  .browser .barb { height:40px; background:#e9ecea; display:flex; align-items:center; gap:8px; padding:0 16px; }
+  .browser .barb i { width:13px; height:13px; border-radius:50%; display:inline-block; }
+  .browser .url { margin-left:20px; flex:1; height:26px; border-radius:8px; background:#fff; font:15px/26px -apple-system, sans-serif; color:#475569; padding:0 12px; }
+  .browser .view { position:relative; width:1280px; height:720px; overflow:hidden; }
+  .browser .view img { position:absolute; left:0; top:0; width:1280px; height:720px; }
+  .cam { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+  /* chuỗi khối */
+  .block { position:absolute; width:150px; height:150px; border-radius:26px; background:linear-gradient(135deg, var(--sol1), var(--sol2)); box-shadow:0 18px 40px rgba(20,241,149,.18); display:flex; align-items:center; justify-content:center; font:700 18px/1.2 Menlo, monospace; color:#06140d; text-align:center; }
+  .block.dim { opacity:.55; }
+  .hexbox { white-space:pre; font:600 30px/1.35 Menlo, "SF Mono", monospace; color:var(--mint); letter-spacing:.04em; word-break:break-all; }
+  .arrow { position:absolute; height:4px; background:linear-gradient(90deg, rgba(74,222,128,.2), var(--mint)); border-radius:2px; transform-origin:0 50%; }
+  .arrow::after { content:""; position:absolute; right:-6px; top:-9px; border:11px solid transparent; border-left:16px solid var(--mint); border-right:0; }
+  .phone { position:absolute; width:380px; height:740px; border-radius:56px; background:#0b0d0c; border:3px solid #39443f; box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 0 0 10px #151a18; padding:22px; }
+  .phone .ps { position:relative; width:100%; height:100%; border-radius:40px; overflow:hidden; background:#101614; }
+  .badge { position:absolute; }
+  .counter { font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .src { position:absolute; font-size:19px; color:#7f978a; }
+  svg.overlay { position:absolute; left:0; top:0; width:1920px; height:1080px; pointer-events:none; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="grid"></div>
+<div id="stage"></div>
+<div id="chapter"><div class="dot"></div><b id="chT"></b><span id="chE"></span></div>
+<div id="mark">WeighProof · Solana devnet · dữ liệu giả lập</div>
+<div id="subs"><div class="box"><div class="vi" id="sVi"></div><div class="en" id="sEn"></div></div></div>
+<div id="bar"></div>
+<script>
+// ===== tiện ích =====
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eo = k => 1 - Math.pow(1 - clamp(k), 3);
+const ei = k => Math.pow(clamp(k), 3);
+const eio = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const back = k => { k = clamp(k); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+const P = (t, a, d) => clamp((t - a) / d);           // tiến độ 0..1 của đoạn [a, a+d]
+const pulse = (t, a, period = 1.2) => t < a ? 0 : (1 - Math.cos((t - a) / period * Math.PI * 2)) / 2;
+const vn = (n, d = 0) => { const [i, f] = Math.abs(n).toFixed(d).split('.'); return (n < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (f ? ',' + f : ''); };
+const css = (el, o) => { if (!el) return; for (const k in o) el.style[k] = o[k]; };
+const show = (el, k, dy = 24, sc = 1) => css(el, { opacity: clamp(k), transform: `translateY(${(1 - eo(k)) * dy}px) scale(${lerp(sc, 1, back(k))})` });
+const rectOf = (n, pad = 8) => { const r = n.getBoundingClientRect(); return { x: r.left - pad, y: r.top - pad, w: r.width + pad * 2, h: r.height + pad * 2 }; };
+const mk = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
+
+// Vòng khoanh tự vẽ (SVG): r = {x,y,w,h}; k = tiến độ vẽ; color
+const ringSVG = (id, color) => `<svg class="overlay"><rect id="${id}" rx="18" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" style="filter:drop-shadow(0 0 12px ${color})"/></svg>`;
+const ring = (el, r, k, op = 1) => {
+  if (!el) return; const L = 2 * (r.w + r.h);
+  el.setAttribute('x', r.x); el.setAttribute('y', r.y); el.setAttribute('width', r.w); el.setAttribute('height', r.h);
+  el.style.strokeDasharray = L; el.style.strokeDashoffset = L * (1 - eio(k)); el.style.opacity = k > 0 ? op : 0;
+};
+
+// Xe tải (nhìn ngang, đầu xe bên phải)
+const truckSVG = id => `
+<svg class="truck" id="${id}" viewBox="0 0 640 260">
+  <g id="${id}-cargo">
+    <rect x="18" y="30" width="420" height="150" rx="10" fill="#d6b46a"/>
+    <g fill="#c79d4c" opacity=".9">${[0,1,2,3,4,5].map(i => `<rect x="${32 + i * 68}" y="48" width="56" height="54" rx="8"/><rect x="${32 + i * 68}" y="110" width="56" height="54" rx="8"/>`).join('')}</g>
+    <text x="228" y="118" text-anchor="middle" font-family="-apple-system" font-weight="800" font-size="30" fill="#7a5a1d" opacity=".55">LÚA MÌ · WHEAT</text>
+  </g>
+  <rect x="12" y="24" width="432" height="162" rx="12" fill="none" stroke="#e2e8f0" stroke-width="6"/>
+  <rect x="10" y="184" width="600" height="20" rx="6" fill="#1f2a26"/>
+  <path d="M456 70 h96 q30 0 42 30 l22 52 v44 h-160 z" fill="#16a34a"/>
+  <path d="M470 84 h74 q18 0 26 20 l14 34 h-114 z" fill="#bfe8ff" opacity=".9"/>
+  <rect x="600" y="160" width="22" height="18" rx="4" fill="#fde68a"/>
+  <rect x="548" y="186" width="62" height="16" rx="3" fill="#f8fafc"/><text x="579" y="199" text-anchor="middle" font-family="Menlo" font-size="11" font-weight="700" fill="#111">51C-000.01</text>
+  ${[[86,222],[160,222],[372,222],[548,222]].map(([x,y],i) => `<g class="wheel" data-c="${x},${y}"><circle cx="${x}" cy="${y}" r="34" fill="#111815"/><circle cx="${x}" cy="${y}" r="15" fill="#6b7b74"/><rect x="${x-3}" y="${y-30}" width="6" height="16" rx="3" fill="#3b4842"/><rect x="${x-3}" y="${y+14}" width="6" height="16" rx="3" fill="#3b4842"/></g>`).join('')}
+</svg>`;
+const placeTruck = (svg, x, dip = 0) => {
+  css(svg, { transform: `translate(${x}px, ${dip}px)` });
+  const a = x / 34 * 57.3;                        // bánh lăn theo quãng đường
+  svg.querySelectorAll('.wheel').forEach(w => w.setAttribute('transform', `rotate(${a} ${w.dataset.c.replace(',', ' ')})`));
+};
+const scaleHTML = (lab = '') => `<div><div class="ground"></div><div class="scale"><i>WEIGHBRIDGE · 60 t</i></div>
+  <div class="term"><div class="lab">${lab}</div><div class="scr"><div class="num">0</div><div class="unit">KG</div></div><div class="pole"></div></div></div>`;
+const personSVG = `<svg width="90" height="96" viewBox="0 0 90 96"><circle cx="45" cy="34" r="22" fill="#9db5a8"/><path d="M8 96 q0-38 37-38 q37 0 37 38z" fill="#9db5a8"/></svg>`;
+const fpSVG = (s = 120, c = '#4ade80') => `<svg width="${s}" height="${s}" viewBox="0 0 100 100" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"><path d="M30 78 q-12-14-10-32 q4-26 30-28 q26 2 30 28"/><path d="M38 84 q-10-14-8-34 q4-16 20-17 q16 1 19 17 q2 12-2 26"/><path d="M50 88 q-8-16-7-36 q1-8 7-8 q6 0 7 8 q1 16 6 30"/><path d="M80 52 q2 14-4 26"/></svg>`;
+const keySVG = `<svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"><circle cx="16" cy="24" r="9"/><path d="M25 24 h18 M37 24 v7 M43 24 v5"/></svg>`;
+const lockSVG = (c = '#4ade80') => `<svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"><rect x="9" y="21" width="30" height="21" rx="5"/><path class="shackle" d="M15 21 v-6 a9 9 0 0 1 18 0 v6"/></svg>`;
+const wheatSVG = `<svg width="90" height="150" viewBox="0 0 60 100" fill="#fbbf24"><rect x="28.5" y="30" width="3" height="70" fill="#d4a017"/>${[0,1,2,3,4].map(i => `<ellipse cx="22" cy="${18 + i * 12}" rx="7" ry="11" transform="rotate(-28 22 ${18 + i * 12})"/><ellipse cx="38" cy="${18 + i * 12}" rx="7" ry="11" transform="rotate(28 38 ${18 + i * 12})"/>`).join('')}<ellipse cx="30" cy="8" rx="6" ry="10"/></svg>`;
+const cursorSVG = `<svg class="abs" width="46" height="56" viewBox="0 0 24 30" style="left:0;top:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))"><path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 16 L20 16 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const ripple = (el, x, y, k) => css(el, { left: x - 40 + 'px', top: y - 40 + 'px', opacity: k > 0 && k < 1 ? 1 - k : 0, transform: `scale(${.3 + k * 1.2})` });
+const rippleHTML = `<div class="abs" style="width:80px;height:80px;border-radius:50%;border:5px solid #fbbf24;opacity:0"></div>`;
+const QR = '../../docs/demo/DEMO-0001.png';
+
+// ===== cảnh =====
+const SCENES = {
+  hook: {
+    html: `<div>${scaleHTML()}${truckSVG('hT')}
+      <div class="abs center" id="hTitle" style="left:0;right:0;top:250px;flex-direction:column"><div class="h1">Weigh<em>Proof</em></div><div class="tag" style="font-size:34px;margin-top:6px">Phiếu cân không thể sửa lén · Tamper-proof weighbridge tickets</div></div>
+      <div class="abs" id="hMoney" style="left:1360px;top:540px;width:520px"><div class="pill amb" style="font-size:30px">₫ = tiền thanh toán</div><div class="bi" style="margin-left:10px">= how much the supplier is paid</div></div>
+      ${ringSVG('hR', '#fbbf24')}</div>`,
+    draw(t, s, el) {
+      const [B0, B1] = s.B;
+      const k = P(t, 0.1, 0.8), up = eio(P(t, 2.0, 0.8));
+      css($('#hTitle', el), { opacity: clamp(k), transform: `translateY(${lerp(0, -150, up)}px) scale(${lerp(lerp(.85, 1, back(k)), .62, up)})` });
+      const x = lerp(-700, 580, eo(P(t, 2.2, 2.0)));
+      placeTruck($('#hT', el), x, t > 4.2 ? 3 : 0);
+      const ks = P(t, 2.0, .7); ['.ground', '.scale', '.term'].forEach(q => css($(q, el), { opacity: ks }));
+      $('.num', el).textContent = vn(Math.round(30120 * eio(P(t, 4.2, 1.1))));
+      show($('#hMoney', el), P(t, B1 + .6, .6), 20, .8);
+      ring($('#hR', el), { x: 1330, y: 322, w: 350, h: 170 }, P(t, B1 + .3, .7));
+    }
+  },
+
+  process: {
+    html: `<div>
+      <div class="steps">${[['Cân vào', 'Weigh in: truck + goods'], ['Dỡ hàng', 'Unload'], ['Cân ra', 'Weigh out: empty truck'], ['In phiếu', 'Print the ticket']].map(([a, b], i) => `<div class="step" id="st${i}"><div class="n">${i + 1}</div><div><b>${a}</b><span>${b}</span></div></div>`).join('')}</div>
+      ${scaleHTML('GROSS')}${truckSVG('pT')}
+      <div class="abs center" id="eq" style="left:150px;right:620px;top:262px;gap:26px;font:700 56px/1 Menlo, monospace">
+        <span id="e1">30.120</span><span id="e2" style="color:var(--mute)">−</span><span id="e3">10.080</span><span id="e4" style="color:var(--mute)">=</span>
+        <span id="e5" style="color:var(--mint);text-shadow:0 0 24px rgba(74,222,128,.7)">20.040 kg</span></div>
+      <div class="abs" id="tk" style="left:1370px;top:500px;width:320px;height:0;overflow:hidden">
+        <div class="ticket" style="width:320px;font-size:19px;padding:20px 22px"><h4>PHIẾU CÂN</h4><table>
+          <tr><td>Số phiếu</td><td>DEMO-0001</td></tr><tr><td>Biển số</td><td>51C-000.01</td></tr><tr><td>Cân vào</td><td>30.120</td></tr><tr><td>Cân ra</td><td>10.080</td></tr><tr><td><b>Hàng</b></td><td style="color:#15803d">20.040 kg</td></tr></table></div></div>
+      ${ringSVG('pR', '#4ade80')}</div>`,
+    draw(t, s, el) {
+      const [B0, B1, B2] = s.B, E0 = s.E[0];
+      const exitA = Math.max(B1, E0 + .2), back1 = exitA + 1.4, count2 = back1 + 1.6, eqA = Math.max(B2, count2 + .9), print = eqA + 1.4;
+      let x;
+      if (t < exitA) x = lerp(-700, 580, eo(P(t, B0 - .4, 1.9)));
+      else if (t < back1) x = lerp(580, 2050, ei(P(t, exitA, 1.2)));
+      else x = lerp(-700, 580, eo(P(t, back1, 1.5)));
+      const tr = $('#pT', el); placeTruck(tr, x, Math.abs(x - 580) < 2 ? 3 : 0);
+      css($('#pT-cargo', el), { opacity: t > exitA + 1.0 ? 0 : 1 });
+      const lab = $('.term .lab', el), num = $('.num', el);
+      if (t < exitA + .3) { num.textContent = vn(Math.round(30120 * eio(P(t, B0 + 1.5, 1.0)))); lab.textContent = 'CÂN VÀO · GROSS'; }
+      else { num.textContent = vn(Math.round(10080 * eio(P(t, count2, .9)))); lab.textContent = 'CÂN RA · TARE'; }
+      const cur = t >= print ? 3 : t >= back1 ? 2 : t >= exitA ? 1 : 0;
+      for (let i = 0; i < 4; i++) { const st = $('#st' + i, el); st.className = 'step' + (i === cur ? ' on' : i < cur ? ' done' : ''); }
+      ['#e1', '#e2', '#e3', '#e4', '#e5'].forEach((id, i) => show($(id, el), P(t, eqA + i * .22, .45), 18, .7));
+      const pz = pulse(t, eqA + 1.4, 1.4) * .08; css($('#e5', el), { transform: `scale(${1 + pz})` });
+      css($('#tk', el), { height: eo(P(t, print, 1.4)) * 360 + 'px' });
+      ring($('#pR', el), rectOf($('#tk tr:last-child', el), 6), P(t, print + 1.6, .7));
+    }
+  },
+
+  problem: {
+    html: `<div>
+      <div class="monitor" id="mon"><div class="bez"><div class="scr">
+        <h5><span>Phiếu cân · Weighing tickets</span><span style="color:#6b7a74;font-size:18px">Máy tính nhà máy · factory PC</span></h5>
+        <table><tr><th>Số phiếu</th><th>Biển số</th><th>Cân vào</th><th>Cân ra</th><th>Hàng (kg)</th></tr>
+          <tr style="background:#eef6f1"><td>DEMO-0001</td><td>51C-000.01</td><td>30.120</td><td>10.080</td><td class="cell" id="cell">20.040</td></tr>
+          <tr><td>DEMO-0002</td><td>51C-000.02</td><td>24.710</td><td>10.020</td><td>14.690</td></tr>
+          <tr><td>DEMO-0003</td><td>51D-000.03</td><td>16.940</td><td>10.120</td><td>6.820</td></tr>
+          <tr><td>DEMO-0004</td><td>51C-000.04</td><td>20.180</td><td>10.100</td><td>10.080</td></tr></table>
+      </div></div><div class="stand"></div></div>
+      <div class="abs glass" id="pay" style="left:1250px;top:200px;width:520px;padding:30px 34px">
+        <div style="font-size:24px;color:var(--mute)">Khối lượng được thanh toán</div><div class="bi" style="margin:0 0 14px">Weight the supplier is paid for</div>
+        <div class="counter" id="payN" style="font-size:86px">20.040 kg</div>
+        <div class="pill bad" id="plus" style="margin-top:16px">▲ +1.000 kg</div></div>
+      <div class="abs" id="ppl" style="left:1200px;top:560px;display:flex;gap:26px">
+        ${[['Tài xế', 'Driver'], ['Nhà cung cấp', 'Supplier'], ['Kiểm toán', 'Auditor']].map(([a, b], i) => `<div class="person" id="pp${i}"><div class="q">?</div><div class="av">${personSVG}</div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+      <div class="abs" id="cur" style="left:0;top:0">${cursorSVG}</div>${rippleHTML.replace('class="abs"', 'class="abs" id="rp"')}
+      ${ringSVG('qR', '#ef4444')}</div>`,
+    draw(t, s, el) {
+      const [B0, B1, B2] = s.B, cell = $('#cell', el);
+      show($('#mon', el), P(t, B0 - .3, .8), 40, .96);
+      show($('#pay', el), P(t, B0 + 1.0, .7), 30, .95);
+      // con trỏ tới ô "Hàng" rồi sửa số
+      const cr = cell.getBoundingClientRect(), tx = cr.left + cr.width * .6, ty = cr.top + cr.height * .5;
+      const cx = lerp(1300, tx, eio(P(t, B1, .9))), cy = lerp(900, ty, eio(P(t, B1, .9)));
+      css($('#cur', el), { transform: `translate(${cx}px, ${cy}px)`, opacity: t > B1 - .1 && t < B2 + 1 ? 1 : 0 });
+      ripple($('#rp', el), tx + 2, ty + 2, P(t, B1 + 1.0, .6));
+      const typed = '21.040', kTy = P(t, B1 + 1.2, 1.2);
+      if (t < B1 + 1.2) cell.textContent = '20.040';
+      else if (kTy < .35) cell.textContent = '20.040'.slice(0, Math.max(0, 6 - Math.floor(kTy / .35 * 6)));
+      else cell.textContent = typed.slice(0, Math.ceil((kTy - .35) / .65 * 6));
+      const bad = t >= B1 + 2.4;
+      css(cell, { background: bad ? 'rgba(239,68,68,.18)' : t >= B1 + 1.1 ? 'rgba(251,191,36,.25)' : 'transparent', color: bad ? '#b91c1c' : '#1c2321' });
+      const kp = eio(P(t, B1 + 2.4, .8));
+      $('#payN', el).textContent = vn(Math.round(20040 + 1000 * kp)) + ' kg';
+      css($('#payN', el), { color: kp > 0 ? '#fca5a5' : '#f2f7f4' });
+      show($('#plus', el), P(t, B1 + 2.9, .5), 10, .6);
+      css($('#plus', el), { transform: `scale(${1 + pulse(t, B1 + 3.4, 1.1) * .06})`, opacity: clamp(P(t, B1 + 2.9, .5)) });
+      ring($('#qR', el), rectOf(cell, 4), P(t, B1 + 2.5, .6));
+      for (let i = 0; i < 3; i++) show($('#pp' + i, el), P(t, B2 + .2 + i * .35, .5), 30, .7);
+      css($('#ppl', el), { opacity: t < B2 ? 0 : 1 });
+      css($('#pay', el), { top: lerp(200, 150, eio(P(t, B2, .6))) + 'px' });
+    }
+  },
+
+  value: {
+    html: `<div>
+      <div class="abs" id="v1" style="left:200px;top:190px;display:flex;gap:30px;align-items:center">${wheatSVG}
+        <div><div class="counter" id="v1n" style="font-size:120px">0</div><div style="font-size:30px">triệu tấn lúa mì nhập khẩu 2025</div><div class="bi">million tonnes of wheat imported by Vietnam, 2025</div></div></div>
+      <div class="abs" id="v2" style="left:1110px;top:190px"><div class="counter" id="v2n" style="font-size:120px">0</div><div style="font-size:30px">tỷ USD</div><div class="bi">billion US dollars</div></div>
+      <div class="abs center" id="v3" style="left:0;right:0;top:540px;gap:40px">
+        <div class="pill amb" style="font-size:40px;padding:16px 34px">lệch 0,1%</div>
+        <div class="arrow" id="v3a" style="position:relative;width:160px"></div>
+        <div><div class="counter" id="v3n" style="font-size:110px;color:#f87171;text-shadow:0 0 40px rgba(239,68,68,.55)">≈ 1,5 triệu USD</div><div style="font-size:30px;text-align:right">mỗi năm · a year, on wheat alone</div></div></div>
+      <div class="src" id="vs" style="left:200px;top:850px">Nguồn: Hải quan Việt Nam 2025 (Báo Lâm Đồng) · 0,1% là giả định minh hoạ, mức thấp</div></div>`,
+    draw(t, s, el) {
+      const [B0, B1] = s.B;
+      show($('#v1', el), P(t, B0, .7), 30, .9); show($('#v2', el), P(t, B0 + 2.2, .7), 30, .9);
+      $('#v1n', el).textContent = vn(5.45 * eio(P(t, B0 + .5, 1.6)), 2);
+      $('#v2n', el).textContent = vn(1.46 * eio(P(t, B0 + 2.2, 1.4)), 2);
+      show($('#v3', el), P(t, B1, .6), 30, .9);
+      css($('#v3a', el), { transform: `scaleX(${eo(P(t, B1 + .5, .6))})` });
+      const k3 = P(t, B1 + 1.0, .6);
+      css($('#v3n', el), { opacity: k3, transform: `scale(${lerp(.6, 1, back(k3)) * (1 + pulse(t, B1 + 1.8, 1.4) * .05)})`, display: 'block' });
+      css($('#vs', el), { opacity: P(t, B1 + 1.2, .6) });
+      css($('#v1', el), { opacity: clamp(P(t, B0, .7)) * lerp(1, .55, P(t, B1, .6)) }); css($('#v2', el), { opacity: clamp(P(t, B0 + 2.2, .7)) * lerp(1, .55, P(t, B1, .6)) });
+    }
+  },
+
+  solution: {
+    html: `<div>
+      <div class="abs center" id="sLogo" style="left:0;right:0;top:380px"><div class="h1" style="font-size:140px">Weigh<em>Proof</em></div></div>
+      <div class="abs" id="sTk" style="left:150px;top:300px;width:330px"><div class="ticket" style="font-size:18px;padding:18px 20px"><h4>PHIẾU CÂN</h4><table>
+        <tr><td>Biển số</td><td>51C-000.01</td></tr><tr><td>Hàng</td><td>20.040 kg</td></tr><tr><td>Giờ ra</td><td>08:10</td></tr></table></div></div>
+      <div class="arrow" id="sA1" style="left:510px;top:420px;width:130px"></div>
+      <div class="abs glass" id="sFp" style="left:670px;top:270px;width:520px;padding:26px 30px;display:flex;gap:24px;align-items:center">${fpSVG(110)}
+        <div><div style="font-size:24px;font-weight:700">Dấu vân tay số</div><div class="bi" style="margin:0 0 10px">SHA-256 fingerprint (+ random salt)</div><div class="hexbox" id="sHex"></div></div></div>
+      <div class="arrow" id="sA2" style="left:1220px;top:420px;width:120px"></div>
+      <div class="abs" id="sCh" style="left:1340px;top:300px;width:520px;height:240px">
+        <div class="block dim" style="left:0;top:40px">#530 756 163</div><div class="block dim" style="left:170px;top:40px">#530 756 164</div><div class="block" id="sBk" style="left:340px;top:40px">WP1|<br>1e98a7e0…</div></div>
+      <div class="abs" id="sDot" style="width:26px;height:26px;border-radius:50%;background:var(--mint);box-shadow:0 0 24px var(--mint)"></div>
+      <div class="abs" id="sKey" style="left:1380px;top:560px;display:flex;gap:14px;align-items:center">${keySVG}<div><div style="font-size:24px;font-weight:700;color:var(--amber)">Ký bằng khoá riêng của trạm</div><div class="bi" style="margin:0">signed by the station's own key</div></div></div>
+      <div class="abs glass" id="sL" style="left:150px;top:600px;width:760px;padding:24px 30px;display:flex;gap:20px;align-items:center">${lockSVG('#9db5a8')}<div><div style="font-size:26px;font-weight:700">Dữ liệu thật ở lại nhà máy</div><div class="bi" style="margin:0">Plates, weights and customers never leave the factory</div></div></div>
+      <div class="abs pill ok" id="sImm" style="left:1300px;top:660px;font-size:30px">${lockSVG()} Không ai sửa được · Immutable</div>
+      ${ringSVG('sR', '#4ade80')}</div>`,
+    draw(t, s, el) {
+      const [B0, B1, B2] = s.B;
+      const k = P(t, B0 - .2, .7), out = eio(P(t, B1 - .2, .6));
+      css($('#sLogo', el), { opacity: clamp(k) * (1 - out), transform: `scale(${lerp(.8, 1, back(k)) * lerp(1, .7, out)})` });
+      show($('#sTk', el), P(t, B1, .6), 30, .9);
+      css($('#sA1', el), { transform: `scaleX(${eo(P(t, B1 + .6, .5))})` });
+      show($('#sFp', el), P(t, B1 + .9, .6), 30, .9);
+      const H = '1e98a7e064c7ad8da2fedfdb382ea97b', ks = P(t, B1 + 1.2, 1.4);
+      $('#sHex', el).textContent = H.split('').map((c, i) => (i / H.length < ks ? c : '0123456789abcdef'[(Math.floor(t * 30) * 7 + i * 13) % 16])).join('').replace(/(.{16})/, '$1\n') + '…';
+      css($('#sA2', el), { transform: `scaleX(${eo(P(t, B1 + 2.8, .5))})` });
+      const kc = P(t, B1 + 2.8, .4); css($('#sCh', el), { opacity: kc });
+      const kd = P(t, B1 + 3.1, .9);
+      css($('#sDot', el), { left: lerp(1190, 1742, eio(kd)) + 'px', top: lerp(408, 400, eio(kd)) + 'px', opacity: kd > 0 && kd < 1 ? 1 : 0 });
+      const kb = P(t, B1 + 3.9, .5);
+      css($('#sBk', el), { transform: `scale(${t < B1 + 3.9 ? .0001 : lerp(.4, 1, back(kb))})`, boxShadow: `0 0 ${lerp(0, 60, pulse(t, B1 + 4.2, 1.4))}px rgba(20,241,149,.8)` });
+      show($('#sKey', el), P(t, B1 + 4.3, .6), 20, .9);
+      show($('#sL', el), P(t, B2 + .3, .6), 30, .95);
+      show($('#sImm', el), P(t, B2 + 2.4, .6), 20, .6);
+      ring($('#sR', el), rectOf($('#sBk', el), 10), P(t, B2 + 2.4, .7));
+    }
+  },
+
+  scan: {
+    html: `<div>
+      <div class="abs" id="cTk" style="left:330px;top:150px;width:560px"><div class="ticket" style="padding:28px 34px"><h4>PHIẾU CÂN · WEIGHBRIDGE TICKET</h4><table>
+        <tr><td>Số phiếu</td><td>DEMO-0001</td></tr><tr><td>Biển số</td><td>51C-000.01</td></tr><tr><td>Hàng</td><td>20.040 kg</td></tr></table>
+        <div style="display:flex;gap:22px;align-items:center;margin-top:16px"><img id="cQr" src="${QR}" style="width:200px;height:200px"><div style="font-size:19px;color:#56655f">Quét để kiểm tra trên Solana<br><i>Scan to verify on Solana</i></div></div></div></div>
+      <div class="phone" id="ph" style="left:1150px;top:120px"><div class="ps">
+        <div id="cam" class="abs center" style="inset:0;background:#1c2421;flex-direction:column"><img src="${QR}" style="width:230px;height:230px;border-radius:8px"><div id="scanL" class="abs" style="left:40px;right:40px;height:4px;background:var(--mint);box-shadow:0 0 18px var(--mint)"></div>
+          <div class="abs" style="left:60px;top:200px;width:216px;height:270px;border:4px solid rgba(255,255,255,.7);border-radius:20px"></div></div>
+        <div id="okv" class="abs center" style="inset:0;background:#f4f8f6;flex-direction:column;gap:14px;color:#14532d;opacity:0">
+          <div style="width:120px;height:120px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-size:76px;color:#16a34a">✓</div>
+          <div style="font-size:34px;font-weight:800">PHIẾU THẬT</div><div style="font-size:21px;color:#56655f">AUTHENTIC · DEMO-0001</div>
+          <div style="font-size:18px;color:#56655f;text-align:center;padding:0 30px">Khớp bản ghi trên Solana<br>Matches the record on Solana</div></div>
+      </div></div>
+      <div class="abs pill ok" id="b1" style="left:330px;top:690px">✓ Không cần ví · No wallet</div>
+      <div class="abs pill ok" id="b2" style="left:330px;top:770px">✓ Không cần đăng nhập · No login</div>
+      ${ringSVG('cR', '#fbbf24')}</div>`,
+    draw(t, s, el) {
+      const [B0, B1] = s.B;
+      const k = P(t, B0 - .3, .8);
+      css($('#cTk', el), { opacity: k, transform: `translateY(${(1 - eo(k)) * 40}px) rotate(${lerp(-8, -2, eo(k))}deg)` });
+      ring($('#cR', el), rectOf($('#cQr', el), 10), P(t, B0 + .7, .7));
+      const kp = P(t, B1, .8); css($('#ph', el), { opacity: kp, transform: `translateX(${(1 - eo(kp)) * 260}px)` });
+      css($('#scanL', el), { top: lerp(200, 470, (Math.sin((t - B1) * 3.2) + 1) / 2) + 'px', opacity: t < B1 + 2.2 ? 1 : 0 });
+      const ko = P(t, B1 + 2.2, .4); css($('#okv', el), { opacity: ko, transform: `scale(${lerp(.92, 1, eo(ko))})` });
+      show($('#b1', el), P(t, B1 + 1.0, .5), 16, .7); show($('#b2', el), P(t, B1 + 1.5, .5), 16, .7);
+    }
+  },
+
+  authentic: {
+    html: `<div><div class="cam" id="aC"><div class="browser"><div class="barb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 ngothanhcanh.github.io/weighproof/verify.html</div></div>
+      <div class="view"><img src="../img/app-ok.png"></div></div>${ringSVG('aR', '#4ade80')}</div>
+      <div class="abs center" style="left:0;right:0;top:640px"><div class="pill ok" id="aP" style="font-size:34px;background:#06210f">✓ Phiếu thật · Authentic</div></div></div>`,
+    draw(t, s, el) {
+      const [B0, B1] = s.B;
+      const k = P(t, B0 - .3, .8); css($('.browser', el), { opacity: k, transform: `translateY(${(1 - eo(k)) * 40}px)` });
+      cam($('#aC', el), [960, 490, 1], [960, 300, 1.55], eio(P(t, B1, 1.1)));
+      const endK = 1 - P(t, s.end - s.start - .7, .5);
+      ring($('#aR', el), img2s(420, 212, 1080, 118), P(t, B1 + 1.0, .7), endK);
+      show($('#aP', el), P(t, B1 + 1.6, .5), 16, .7); css($('#aP', el), { opacity: clamp(P(t, B1 + 1.6, .5)) * endK });
+    }
+  },
+
+  tamper: {
+    html: `<div><div class="cam" id="tC"><div class="browser"><div class="barb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 ngothanhcanh.github.io/weighproof/verify.html</div></div>
+      <div class="view"><img src="../img/app-ok.png"><img id="tBad" src="../img/app-bad.png" style="opacity:0"></div></div>
+      ${ringSVG('tR1', '#ef4444')}${ringSVG('tR2', '#ef4444')}<div class="abs" id="tCur" style="left:0;top:0">${cursorSVG}</div>${rippleHTML.replace('class="abs"', 'class="abs" id="tRp"')}
+      <div class="abs pill bad" id="tPlus" style="font-size:30px">+1 tấn · +1 tonne</div></div>
+      <div class="abs center" style="left:0;right:0;top:640px"><div class="pill bad" id="tP" style="font-size:34px;background:#2a0b0b">✗ Đã bị sửa · Tampered</div></div></div>`,
+    draw(t, s, el) {
+      const [B0, B1] = s.B;
+      const net = img2s(838, 872, 630, 56), ver = img2s(420, 212, 1080, 118);
+      const z1 = eio(P(t, 0, 1.1)), z2 = eio(P(t, B1, 1.0)), z3 = eio(P(t, B1 + 3.0, 1.2));
+      const nc = [net.x + net.w / 2, net.y + net.h / 2];
+      let c = mix([960, 300, 1.55], [nc[0], nc[1] - 90, 1.45], z1); // tâm nhích lên để mép dưới ảnh chụp không lộ giữa khung
+      c = mix(c, [960, 300, 1.55], z2); c = mix(c, [960, 490, 1], z3);
+      cam($('#tC', el), c.slice(0, 2), c.slice(0, 2), 0, c[2]);
+      const cx = lerp(1350, net.x + net.w * .55, eio(P(t, B0 + .5, .9))), cy = lerp(1000, net.y + net.h * .5, eio(P(t, B0 + .5, .9)));
+      css($('#tCur', el), { transform: `translate(${cx}px, ${cy}px)`, opacity: t < B1 ? 1 : 1 - P(t, B1, .3) });
+      ripple($('#tRp', el), net.x + net.w * .55 + 2, net.y + net.h * .5 + 2, P(t, B0 + 1.5, .6));
+      css($('#tBad', el), { opacity: eio(P(t, B0 + 1.8, .6)) });
+      css($('#tPlus', el), { left: net.x + net.w - 250 + 'px', top: net.y - 70 + 'px', opacity: P(t, B0 + 2.4, .4) * (1 - P(t, B1, .4)) });
+      const shake = t > B1 + 1.1 && t < B1 + 1.6 ? Math.sin(t * 90) * 6 : 0;
+      ring($('#tR1', el), { ...ver, x: ver.x + shake }, P(t, B1 + 1.0, .6));
+      ring($('#tR2', el), net, P(t, B0 + 2.1, .6));
+      show($('#tP', el), P(t, B1 + 1.6, .5), 16, .7); css($('#tP', el), { opacity: clamp(P(t, B1 + 1.6, .5)) * (1 - P(t, B1 + 2.9, .3)) });
+    }
+  },
+
+  explorer: {
+    html: `<div><div class="cam" id="xC"><div class="browser"><div class="barb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">🔒 explorer.solana.com/tx/3bnNYuWb…?cluster=devnet</div></div>
+      <div class="view"><img src="../img/explorer.png"></div></div>${ringSVG('xR', '#fbbf24')}${ringSVG('xR2', '#4ade80')}</div>
+      <div class="abs center" style="left:0;right:0;top:640px"><div class="pill amb" id="xP" style="font-size:34px;background:#2a1f05">Phí 0,000005 SOL · chưa tới 1 xu · &lt; 1 cent</div></div></div>`,
+    draw(t, s, el) {
+      const [B0] = s.B;
+      const k = P(t, B0 - .3, .8); css($('.browser', el), { opacity: k, transform: `translateY(${(1 - eo(k)) * 40}px)` });
+      const fee = img2s(560, 780, 160, 40), st = img2s(560, 380, 100, 34);
+      ring($('#xR2', el), st, P(t, B0 + .8, .6), 1 - P(t, B0 + 2.2, .4));
+      const z = eio(P(t, B0 + 2.2, 1.1));
+      cam($('#xC', el), [960, 490, 1], [fee.x + 200, fee.y, 1.6], z);
+      ring($('#xR', el), fee, P(t, B0 + 3.2, .6));
+      show($('#xP', el), P(t, B0 + 3.6, .5), 16, .7);
+    }
+  },
+
+  batch: {
+    html: `<div><svg class="overlay" id="mT"></svg>
+      <div class="abs" id="mBk" style="left:1560px;top:190px"><div class="block" style="position:relative;width:190px;height:150px;font-size:20px">1 giao dịch<br>1 transaction</div></div>
+      <div class="abs pill ok" id="mCnt" style="left:150px;top:150px;font-size:32px">8 phiếu → 1 giao dịch</div>
+      <div class="abs glass" id="mCost" style="left:150px;top:250px;padding:22px 28px"><div class="counter" style="font-size:64px;color:var(--mint)">≈ 0,04 SOL</div><div style="font-size:24px">mỗi trạm / năm</div><div class="bi" style="margin:0">per station per year</div></div>
+      <div class="abs" id="mLab" style="left:150px;top:800px;font-size:26px;color:var(--amber)">Phiếu #3 tự kiểm tra bằng đường đi riêng · each ticket keeps its own proof</div></div>`,
+    setup(el) {
+      // cây Merkle 8 lá
+      const L = [0,1,2,3,4,5,6,7].map(i => [310 + i * 170, 700]), N1 = [0,1,2,3].map(i => [395 + i * 340, 560]), N2 = [0,1].map(i => [565 + i * 680, 420]), R = [905, 280];
+      const lines = []; L.forEach((p, i) => lines.push([p, N1[i >> 1], 0])); N1.forEach((p, i) => lines.push([p, N2[i >> 1], 1])); N2.forEach(p => lines.push([p, R, 2]));
+      const path3 = [L[2], N1[1], N2[0], R];
+      el.querySelector('#mT').innerHTML = lines.map(([a, b, lv], i) => `<line class="ml" data-lv="${lv}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#4ade80" stroke-width="4" stroke-opacity=".55"/>`).join('')
+        + `<polyline id="mPath" points="${path3.map(p => p.join(',')).join(' ')}" fill="none" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px #fbbf24)"/>`
+        + `<line id="mOut" x1="${R[0] + 50}" y1="${R[1]}" x2="1560" y2="265" stroke="#14f195" stroke-width="5" stroke-dasharray="10 10"/>`
+        + L.map((p, i) => `<g class="leaf" data-i="${i}"><rect x="${p[0] - 62}" y="${p[1] - 30}" width="124" height="60" rx="12" fill="${i === 2 ? '#fbfaf6' : '#e9efe9'}" stroke="${i === 2 ? '#fbbf24' : 'none'}" stroke-width="5"/><text x="${p[0]}" y="${p[1] + 8}" text-anchor="middle" font-family="Menlo" font-weight="700" font-size="20" fill="#14532d">#000${i + 1}</text></g>`).join('')
+        + [...N1, ...N2].map((p, i) => `<circle class="nd" data-lv="${i < 4 ? 1 : 2}" cx="${p[0]}" cy="${p[1]}" r="22" fill="#14532d" stroke="#4ade80" stroke-width="4"/>`).join('')
+        + `<g id="mRoot"><circle cx="${R[0]}" cy="${R[1]}" r="50" fill="#fbbf24"/><text x="${R[0]}" y="${R[1] + 8}" text-anchor="middle" font-family="Helvetica Neue, Arial" font-weight="800" font-size="24" fill="#3b2a00">ROOT</text></g>`;
+      this.pathLen = path3.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - path3[i][0], p[1] - path3[i][1]), 0);
+    },
+    draw(t, s, el) {
+      const [B0, B1] = s.B;
+      el.querySelectorAll('.leaf').forEach((g, i) => { const k = P(t, B0 - .3 + i * .08, .4); g.style.opacity = k; g.style.transform = `translateY(${(1 - eo(k)) * 30}px)`; });
+      el.querySelectorAll('.ml').forEach(l => { const lv = +l.dataset.lv, k = eio(P(t, B0 + .6 + lv * .6, .6)); const len = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value); l.style.strokeDasharray = len; l.style.strokeDashoffset = len * (1 - k); });
+      el.querySelectorAll('.nd').forEach(c => { const k = P(t, B0 + 1.1 + (+c.dataset.lv - 1) * .6, .4); c.style.opacity = k; });
+      const kr = P(t, B0 + 2.4, .5); const root = $('#mRoot', el); root.style.opacity = kr; root.style.transformOrigin = '905px 280px'; root.style.transform = `scale(${lerp(.3, 1, back(kr))})`;
+      const ko = eio(P(t, B0 + 3.0, .6)), out = $('#mOut', el); out.style.opacity = ko;
+      show($('#mBk', el), P(t, B0 + 3.4, .5), 0, .5); show($('#mCnt', el), P(t, B0 + 3.8, .5), 16, .8);
+      show($('#mCost', el), P(t, B1 + .3, .6), 20, .8);
+      const pp = $('#mPath', el), kp = eio(P(t, B1 + 1.6, 1.4)); pp.style.strokeDasharray = this.pathLen; pp.style.strokeDashoffset = this.pathLen * (1 - kp); pp.style.opacity = kp > 0 ? 1 : 0;
+      css($('#mLab', el), { opacity: P(t, B1 + 2.4, .5) });
+    }
+  },
+
+  close: {
+    html: `<div>
+      <div class="abs" id="cMe" style="left:150px;top:170px;display:flex;gap:34px;align-items:center">
+        <div style="width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#14532d);display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800">NC</div>
+        <div><div style="font-size:54px;font-weight:800">Ngô Thanh Cảnh</div><div style="font-size:28px;color:var(--mute);margin-top:6px">Hệ thống trạm cân & kho cho nhà máy ở Việt Nam</div><div class="bi">Weighbridge & warehouse systems · manufacturer in Vietnam</div></div></div>
+      <div class="abs" id="cLine" style="left:290px;top:517px;width:1380px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--sol2));transform-origin:0 50%"></div>
+      ${[['Nối trạm cân thật', 'Live weighbridge'], ['Chạy thử tại nhà máy', 'Pilot in a factory'], ['Mở rộng sang kho thuê', 'Third-party warehouses']].map(([a, b], i) => `<div class="abs" id="cS${i}" style="left:${140 + i * 690}px;top:470px;width:300px;text-align:center"><div style="width:100px;height:100px;margin:0 auto;border-radius:50%;background:#0e2219;border:5px solid var(--mint);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:var(--mint)">${i + 1}</div><div style="font-size:28px;font-weight:700;margin-top:16px">${a}</div><div class="bi">${b}</div></div>`).join('')}
+      <div class="abs center" id="cEnd" style="left:0;right:0;top:200px;flex-direction:column;gap:12px">
+        <div class="h1" style="font-size:150px">Weigh<em>Proof</em></div>
+        <div style="font-size:42px;font-weight:600">Phiếu cân ai cũng tự kiểm tra được</div><div style="font-size:28px;color:var(--mute)">Weighing tickets anyone can verify</div>
+        <div class="pill ok" style="margin-top:30px;font-size:30px">ngothanhcanh.github.io/weighproof</div>
+        <div style="font-size:20px;color:#7f978a;margin-top:26px">Superteam Vietnam · Build Station Winter Challenge · Dữ liệu demo giả lập trên Solana devnet · Giọng đọc tổng hợp</div></div></div>`,
+    draw(t, s, el) {
+      const [B0, B1, B2] = s.B, gone = eio(P(t, B2 - .3, .6));
+      show($('#cMe', el), P(t, B0 - .2, .7), 30, .95); css($('#cMe', el), { opacity: clamp(P(t, B0 - .2, .7)) * (1 - gone) });
+      const kl = eio(P(t, B1 + .3, 2.4)); css($('#cLine', el), { transform: `scaleX(${kl})`, opacity: 1 - gone });
+      for (let i = 0; i < 3; i++) { const st = $('#cS' + i, el); show(st, P(t, B1 + .2 + i * 1.1, .5), 20, .6); st.style.opacity = clamp(P(t, B1 + .2 + i * 1.1, .5)) * (1 - gone); }
+      const ke = P(t, B2 - .1, .8); css($('#cEnd', el), { opacity: ke, transform: `scale(${lerp(.9, 1, back(ke))})` });
+    }
+  },
+};
+
+// Camera: điểm ảnh (u,v) của trang trong khung trình duyệt → toạ độ màn hình
+const img2s = (u, v, w, h) => ({ x: 320 + u * 2 / 3, y: 152 + v * 2 / 3, w: w * 2 / 3, h: h * 2 / 3 });
+const mix = (a, b, k) => a.map((x, i) => lerp(x, b[i], k));
+const cam = (el, A, B, k, zOverride) => {
+  const c = zOverride ? [...A, zOverride] : mix(A, B, k);
+  const [fx, fy, z] = c;                        // đưa điểm (fx,fy) về tâm khung hình (960,490)
+  css(el, { transform: `translate(${960 - fx * z}px, ${490 - fy * z}px) scale(${z})` });
+};
+
+// ===== khung chung =====
+let TL = [], TOTAL = 0;
+window.setup = (tl, total) => {
+  TL = tl; TOTAL = total;
+  const stage = $('#stage');
+  TL.forEach(sc => {
+    const def = SCENES[sc.id], el = document.createElement('div');
+    el.className = 'scene'; el.appendChild(mk(def.html)); stage.appendChild(el);
+    sc.el = el; sc.def = def; sc.B = sc.beats.map(b => b.start); sc.E = sc.beats.map(b => b.end);
+    if (def.setup) def.setup.call(def, el);
+  });
+};
+window.render = T => {
+  const t = Math.min(T, TOTAL - 1e-3);
+  let i = TL.findIndex(s => t >= s.start && t < s.end); if (i < 0) i = TL.length - 1;
+  TL.forEach((s, j) => { s.el.style.display = j === i ? 'block' : 'none'; });
+  const sc = TL[i], lt = t - sc.start, len = sc.end - sc.start;
+  // cảnh "cont" nối liền cảnh trước (cùng khung trình duyệt): không mờ ở chỗ nối
+  const next = TL[i + 1], inF = sc.cont ? 1 : lt / .45, outF = next && next.cont ? 1 : (len - lt) / .45;
+  const fade = Math.min(1, inF, outF);
+  const first = i === 0 ? 1 : 0, last = i === TL.length - 1;
+  sc.el.style.opacity = first && lt < .45 ? eio(lt / .45) : last ? eio(Math.min(1, lt / .45)) : eio(fade); // mờ dần đều, tránh nhảy sáng khi sang trang trắng
+  sc.el.style.transform = sc.cont ? 'none' : `scale(${lerp(1.015, 1, eo(Math.min(1, lt / .6)))})`;
+  sc.def.draw.call(sc.def, lt, sc, sc.el);
+  // nhãn chương (đổi chương thì trượt vào)
+  const prev = TL[i - 1], newCh = !prev || prev.chapter !== sc.chapter, ck = newCh ? eo(P(lt, .1, .6)) : 1;
+  $('#chT').textContent = sc.chapter; $('#chE').textContent = sc.chapterEn;
+  css($('#chapter'), { opacity: sc.id === 'hook' ? 0 : ck, transform: `translateX(${(1 - ck) * -30}px)` });
+  // phụ đề: giữ câu hiện tại tới khi câu sau bắt đầu
+  let b = null; sc.beats.forEach(x => { if (lt >= x.start - .08) b = x; });
+  const box = $('#subs');
+  if (b && lt <= b.end + (b === sc.beats[sc.beats.length - 1] ? .6 : 99)) {
+    $('#sVi').textContent = b.vi; $('#sEn').textContent = b.en;
+    const k = P(lt, b.start - .08, .22); css(box, { opacity: k, transform: `translateX(-50%) translateY(${(1 - eo(k)) * 10}px)` });
+  } else css(box, { opacity: 0 });
+  $('#bar').style.width = (t / TOTAL * 100) + '%';
+  css($('#grid'), { transform: `translate(${-(t * 6) % 80}px, ${-(t * 3) % 80}px)` });
+};
+</script>
+</body>
+</html>

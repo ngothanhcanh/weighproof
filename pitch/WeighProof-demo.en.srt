@@ -1,0 +1,99 @@
+1
+00:00:00,600 --> 00:00:03,520
+Every day, thousands of trucks cross factory weighbridges.
+
+2
+00:00:03,670 --> 00:00:06,370
+The number on the weighing ticket decides who gets paid, and how much.
+
+3
+00:00:08,600 --> 00:00:13,280
+Simple process. The loaded truck is weighed in: 30,120 kg.
+
+4
+00:00:13,430 --> 00:00:16,970
+After unloading, the empty truck is weighed out: 10,080 kg.
+
+5
+00:00:17,120 --> 00:00:22,440
+The difference, 20,040 kg, is the goods. It is printed on the ticket.
+
+6
+00:00:28,600 --> 00:00:30,620
+But the ticket lives in the factory's own computer.
+
+7
+00:00:30,770 --> 00:00:34,930
+Change one number, 20 tonnes into 21, and the payment changes.
+
+8
+00:00:35,080 --> 00:00:38,000
+Drivers, suppliers and auditors have no way to tell.
+
+9
+00:00:42,600 --> 00:00:48,910
+How big? In 2025 Vietnam imported 5.45 million tonnes of wheat, worth $1.46 billion.
+
+10
+00:00:49,060 --> 00:00:53,540
+A gap of just 0.1% is about $1.5 million a year, on wheat alone.
+
+11
+00:00:54,640 --> 00:00:56,180
+WeighProof fixes this.
+
+12
+00:00:56,330 --> 00:01:01,870
+After weighing, the station makes a digital fingerprint of the ticket and writes it to Solana, signed with its own key.
+
+13
+00:01:02,020 --> 00:01:06,240
+Only the fingerprint goes on chain. The real data stays in the factory, and nobody can change it afterwards.
+
+14
+00:01:10,640 --> 00:01:12,090
+The printed ticket carries a QR code.
+
+15
+00:01:12,240 --> 00:01:15,570
+Whoever holds it just scans it with a phone. No wallet, no login.
+
+16
+00:01:19,640 --> 00:01:22,280
+This is the real verifier, reading from Solana.
+
+17
+00:01:22,430 --> 00:01:25,120
+The fingerprint matches and the station signature is correct. Authentic.
+
+18
+00:01:28,640 --> 00:01:30,710
+Now let's add one tonne to the net weight.
+
+19
+00:01:30,860 --> 00:01:35,610
+The fingerprint no longer matches. WeighProof flags the ticket as tampered, and shows exactly which field changed.
+
+20
+00:01:40,640 --> 00:01:45,120
+The record is public on Solana for anyone to see. Each write costs less than a cent.
+
+21
+00:01:47,640 --> 00:01:51,370
+Busy station? Batch mode packs many tickets into one transaction with a Merkle tree.
+
+22
+00:01:51,520 --> 00:01:55,540
+About 0.04 SOL per station per year, and every ticket can still be checked on its own.
+
+23
+00:01:59,640 --> 00:02:03,120
+I'm Canh. I build weighbridge and warehouse systems for a manufacturer in Vietnam.
+
+24
+00:02:03,270 --> 00:02:07,690
+Next: connect WeighProof to a live weighbridge, run a pilot, then expand to third-party warehouses.
+
+25
+00:02:07,840 --> 00:02:10,110
+WeighProof. Weighing tickets anyone can verify.

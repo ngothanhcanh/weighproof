@@ -1,0 +1,52 @@
+{
+  "_": "Kịch bản video WeighProof: mỗi cảnh có các nhịp (beat). vi = lời đọc (giọng Adam) + phụ đề Việt; say = cách đọc nếu khác phụ đề (số đọc thành chữ); en = phụ đề tiếng Anh. min = độ dài tối thiểu của cảnh (giây) để kịp hoạt hình.",
+  "scenes": [
+    { "id": "hook", "chapter": "WeighProof", "min": 8, "beats": [
+      { "vi": "Mỗi ngày, hàng nghìn xe tải chạy qua trạm cân của các nhà máy.", "en": "Every day, thousands of trucks cross factory weighbridges." },
+      { "vi": "Con số trên phiếu cân quyết định ai được trả bao nhiêu tiền.", "en": "The number on the weighing ticket decides who gets paid, and how much." }
+    ]},
+    { "id": "process", "chapter": "01 · Quy trình cân", "chapterEn": "How weighing works", "min": 20, "beats": [
+      { "vi": "Quy trình rất đơn giản. Xe chở hàng vào, cân lần một: 30.120 kg.", "say": "Quy trình rất đơn giản. Xe chở hàng vào, cân lần một: ba mươi nghìn một trăm hai mươi ki lô gam.", "en": "Simple process. The loaded truck is weighed in: 30,120 kg." },
+      { "vi": "Dỡ hàng xong, xe rỗng cân lần hai: 10.080 kg.", "say": "Dỡ hàng xong, xe rỗng cân lần hai: mười nghìn không trăm tám mươi ki lô gam.", "en": "After unloading, the empty truck is weighed out: 10,080 kg." },
+      { "vi": "Chênh lệch hai lần cân, 20.040 kg, chính là khối lượng hàng, được in ra phiếu cân.", "say": "Chênh lệch hai lần cân, hai mươi nghìn không trăm bốn mươi ki lô gam, chính là khối lượng hàng, được in ra phiếu cân.", "en": "The difference, 20,040 kg, is the goods. It is printed on the ticket." }
+    ]},
+    { "id": "problem", "chapter": "02 · Vấn đề", "chapterEn": "The problem", "min": 14, "beats": [
+      { "vi": "Nhưng phiếu cân nằm trong máy tính của nhà máy.", "en": "But the ticket lives in the factory's own computer." },
+      { "vi": "Chỉ cần sửa một con số, 20 tấn thành 21 tấn, là tiền thanh toán thay đổi.", "say": "Chỉ cần sửa một con số, hai mươi tấn thành hai mươi mốt tấn, là tiền thanh toán thay đổi.", "en": "Change one number, 20 tonnes into 21, and the payment changes." },
+      { "vi": "Tài xế, nhà cung cấp hay kiểm toán đều không có cách nào phát hiện.", "en": "Drivers, suppliers and auditors have no way to tell." }
+    ]},
+    { "id": "value", "chapter": "03 · Thiệt hại lớn cỡ nào", "chapterEn": "How big", "min": 12, "beats": [
+      { "vi": "Lớn cỡ nào? Năm 2025, Việt Nam nhập 5,45 triệu tấn lúa mì, trị giá 1,46 tỷ USD.", "say": "Lớn cỡ nào? Năm hai nghìn không trăm hai mươi lăm, Việt Nam nhập năm phẩy bốn lăm triệu tấn lúa mì, trị giá một phẩy bốn sáu tỷ đô la.", "en": "How big? In 2025 Vietnam imported 5.45 million tonnes of wheat, worth $1.46 billion." },
+      { "vi": "Chỉ cần lệch 0,1% là khoảng 1,5 triệu USD mỗi năm, riêng lúa mì.", "say": "Chỉ cần lệch không phẩy một phần trăm, là khoảng một phẩy năm triệu đô la mỗi năm, riêng lúa mì.", "en": "A gap of just 0.1% is about $1.5 million a year, on wheat alone." }
+    ]},
+    { "id": "solution", "chapter": "04 · Giải pháp", "chapterEn": "The solution", "min": 16, "beats": [
+      { "vi": "WeighProof giải quyết việc này.", "en": "WeighProof fixes this." },
+      { "vi": "Cân xong, trạm tạo một dấu vân tay số của phiếu và ghi lên blockchain Solana, ký bằng khoá riêng của trạm.", "say": "Cân xong, trạm tạo một dấu vân tay số của phiếu và ghi lên bờ lóc chên Sô la na, ký bằng khoá riêng của trạm.", "en": "After weighing, the station makes a digital fingerprint of the ticket and writes it to Solana, signed with its own key." },
+      { "vi": "Chỉ dấu vân tay được ghi lên. Dữ liệu thật không rời nhà máy, và sau đó không ai sửa được.", "en": "Only the fingerprint goes on chain. The real data stays in the factory, and nobody can change it afterwards." }
+    ]},
+    { "id": "scan", "chapter": "05 · Kiểm tra bằng điện thoại", "chapterEn": "Check with a phone", "min": 9, "beats": [
+      { "vi": "Phiếu in ra có mã QR.", "say": "Phiếu in ra có mã Q R.", "en": "The printed ticket carries a QR code." },
+      { "vi": "Ai cầm phiếu chỉ cần quét bằng điện thoại. Không cần ví, không cần đăng nhập.", "en": "Whoever holds it just scans it with a phone. No wallet, no login." }
+    ]},
+    { "id": "authentic", "chapter": "06 · Chạy thật trên Solana", "chapterEn": "Live on Solana", "min": 9, "beats": [
+      { "vi": "Đây là trang kiểm tra thật, đọc dữ liệu từ Solana.", "say": "Đây là trang kiểm tra thật, đọc dữ liệu từ Sô la na.", "en": "This is the real verifier, reading from Solana." },
+      { "vi": "Dấu vân tay khớp, đúng chữ ký của trạm cân. Phiếu thật.", "en": "The fingerprint matches and the station signature is correct. Authentic." }
+    ]},
+    { "id": "tamper", "cont": true, "chapter": "06 · Chạy thật trên Solana", "chapterEn": "Live on Solana", "min": 12, "beats": [
+      { "vi": "Giờ thử cộng thêm một tấn vào khối lượng hàng.", "en": "Now let's add one tonne to the net weight." },
+      { "vi": "Dấu vân tay không còn khớp. WeighProof báo ngay phiếu đã bị sửa, và chỉ ra đúng ô bị sửa.", "en": "The fingerprint no longer matches. WeighProof flags the ticket as tampered, and shows exactly which field changed." }
+    ]},
+    { "id": "explorer", "chapter": "07 · Công khai, gần như miễn phí", "chapterEn": "Public and almost free", "min": 7, "beats": [
+      { "vi": "Bản ghi nằm công khai trên Solana, ai cũng xem được. Mỗi lần ghi tốn chưa tới một xu.", "say": "Bản ghi nằm công khai trên Sô la na, ai cũng xem được. Mỗi lần ghi tốn chưa tới một xu.", "en": "The record is public on Solana for anyone to see. Each write costs less than a cent." }
+    ]},
+    { "id": "batch", "chapter": "08 · Trạm đông xe", "chapterEn": "Busy stations", "min": 12, "beats": [
+      { "vi": "Trạm đông xe? Chế độ lô gom nhiều phiếu vào một giao dịch bằng cây Merkle.", "say": "Trạm đông xe? Chế độ lô gom nhiều phiếu vào một giao dịch bằng cây mớc cồ.", "en": "Busy station? Batch mode packs many tickets into one transaction with a Merkle tree." },
+      { "vi": "Mỗi trạm chỉ tốn khoảng 0,04 SOL một năm, và từng phiếu vẫn tự kiểm tra được.", "say": "Mỗi trạm chỉ tốn khoảng không phẩy không bốn sôn một năm, và từng phiếu vẫn tự kiểm tra được.", "en": "About 0.04 SOL per station per year, and every ticket can still be checked on its own." }
+    ]},
+    { "id": "close", "chapter": "09 · Tiếp theo", "chapterEn": "What's next", "min": 14, "beats": [
+      { "vi": "Tôi là Cảnh, làm hệ thống trạm cân và kho cho một nhà máy ở Việt Nam.", "en": "I'm Canh. I build weighbridge and warehouse systems for a manufacturer in Vietnam." },
+      { "vi": "Tiếp theo, tôi sẽ nối WeighProof vào trạm cân thật, chạy thử, rồi mở rộng sang kho thuê.", "en": "Next: connect WeighProof to a live weighbridge, run a pilot, then expand to third-party warehouses." },
+      { "vi": "WeighProof. Phiếu cân ai cũng tự kiểm tra được.", "say": "Uây pờ rúp. Phiếu cân ai cũng tự kiểm tra được.", "en": "WeighProof. Weighing tickets anyone can verify." }
+    ]}
+  ]
+}
