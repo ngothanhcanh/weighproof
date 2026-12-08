@@ -1,0 +1,6 @@
+node_modules/
+.keys/
+receipts/
+pitch/build/
+pitch/*.mp4
+.DS_Store

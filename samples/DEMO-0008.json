@@ -1,0 +1,12 @@
+{
+ "ticketNo": "DEMO-0008",
+ "station": "DEMO-STATION-01",
+ "plate": "51C-000.08",
+ "product": "Sugar (simulated)",
+ "gross": 25848,
+ "tare": 9688,
+ "net": 16160,
+ "unit": "kg",
+ "timeIn": "2026-12-08T14:05:00+07:00",
+ "timeOut": "2026-12-08T14:40:00+07:00"
+}

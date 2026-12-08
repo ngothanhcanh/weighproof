@@ -1,0 +1,12 @@
+{
+ "ticketNo": "DEMO-0007",
+ "station": "DEMO-STATION-01",
+ "plate": "51C-000.07",
+ "product": "Salt (simulated)",
+ "gross": 24117,
+ "tare": 9477,
+ "net": 14640,
+ "unit": "kg",
+ "timeIn": "2026-12-08T13:05:00+07:00",
+ "timeOut": "2026-12-08T13:40:00+07:00"
+}

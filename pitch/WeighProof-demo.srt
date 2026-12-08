@@ -1,0 +1,95 @@
+1
+00:00:00,700 --> 00:00:04,360
+This is WeighProof: tamper-proof weighbridge tickets on Solana.
+
+2
+00:00:05,760 --> 00:00:09,923
+In a factory, the weighing ticket decides how much a supplier is paid.
+
+3
+00:00:09,923 --> 00:00:11,885
+But it lives in a local database,
+
+4
+00:00:11,885 --> 00:00:15,810
+and anyone with access can change a number. Outsiders cannot tell.
+
+5
+00:00:17,210 --> 00:00:19,741
+WeighProof fixes this. After each weighing,
+
+6
+00:00:19,741 --> 00:00:23,509
+the station writes a salted fingerprint of the ticket to Solana,
+
+7
+00:00:23,509 --> 00:00:27,100
+signed by its own key. The raw data never leaves the factory.
+
+8
+00:00:28,500 --> 00:00:31,399
+The printed ticket carries a QR code. Scan it,
+
+9
+00:00:31,399 --> 00:00:35,810
+and the browser checks the ticket against Solana. No wallet, no login.
+
+10
+00:00:37,210 --> 00:00:40,757
+Here is a ticket recorded on devnet. The fingerprint matches,
+
+11
+00:00:40,757 --> 00:00:43,780
+and the signature belongs to the station. Authentic.
+
+12
+00:00:45,180 --> 00:00:47,721
+Now someone adds one tonne to the net weight.
+
+13
+00:00:47,721 --> 00:00:49,642
+The fingerprint no longer matches,
+
+14
+00:00:49,642 --> 00:00:52,070
+so WeighProof flags the ticket as tampered.
+
+15
+00:00:53,470 --> 00:00:56,290
+It also shows exactly which field was changed.
+
+16
+00:00:57,690 --> 00:01:00,935
+Anyone can inspect the record on the Solana explorer.
+
+17
+00:01:00,935 --> 00:01:04,180
+It cost five thousand lamports, a fraction of a cent.
+
+18
+00:01:05,580 --> 00:01:06,639
+For busy stations,
+
+19
+00:01:06,639 --> 00:01:10,698
+batch mode puts many tickets into one transaction with a Merkle tree,
+
+20
+00:01:10,698 --> 00:01:13,640
+and every ticket can still be verified on its own.
+
+21
+00:01:15,040 --> 00:01:19,242
+I build weighbridge and warehouse systems for a manufacturer in Vietnam.
+
+22
+00:01:19,242 --> 00:01:23,326
+Next, I will connect WeighProof to a live weighbridge and run a pilot.
+
+23
+00:01:23,326 --> 00:01:23,910
+Thank you.
+
+24
+00:01:22,410 --> 00:01:24,610
+Narration: synthesized voice. Demo uses simulated tickets on Solana devnet.

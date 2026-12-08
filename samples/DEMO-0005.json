@@ -1,0 +1,12 @@
+{
+ "ticketNo": "DEMO-0005",
+ "station": "DEMO-STATION-01",
+ "plate": "51C-000.05",
+ "product": "Wheat flour (simulated)",
+ "gross": 20655,
+ "tare": 9055,
+ "net": 11600,
+ "unit": "kg",
+ "timeIn": "2026-12-08T11:05:00+07:00",
+ "timeOut": "2026-12-08T11:40:00+07:00"
+}

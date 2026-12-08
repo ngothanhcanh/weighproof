@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeighProof — pitch</title>
+<style>
+  :root { --ink:#16201c; --muted:#56655f; --line:#d5ddd9; --bg:#f4f7f5; --accent:#14532d; --accent2:#1d7a4f; --bad:#b3261e; --badbg:#fbe9e7; --okbg:#e5f4ec; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#ccc; }
+  section { width:1920px; height:1080px; background:var(--bg); position:relative; overflow:hidden; padding:110px 140px; display:flex; flex-direction:column; justify-content:center; page-break-after:always; }
+  .kicker { font-size:30px; font-weight:600; color:var(--accent2); letter-spacing:.06em; text-transform:uppercase; margin-bottom:28px; }
+  h1 { font-size:104px; line-height:1.04; letter-spacing:-.02em; }
+  h2 { font-size:72px; line-height:1.1; letter-spacing:-.015em; max-width:1500px; }
+  p.lead { font-size:40px; line-height:1.45; color:var(--muted); margin-top:36px; max-width:1450px; }
+  .foot { position:absolute; left:140px; right:140px; bottom:60px; display:flex; justify-content:space-between; font-size:24px; color:var(--muted); }
+  .brand { font-weight:700; color:var(--accent); }
+  .row { display:flex; gap:48px; margin-top:64px; align-items:stretch; }
+  .box { flex:1; background:#fff; border:2px solid var(--line); border-radius:24px; padding:40px 44px; }
+  .box h3 { font-size:40px; margin-bottom:16px; }
+  .box p { font-size:30px; line-height:1.45; color:var(--muted); }
+  .num { font-size:96px; font-weight:800; color:var(--accent); line-height:1; }
+  .step { display:flex; gap:28px; align-items:flex-start; }
+  .step b { flex:0 0 72px; height:72px; border-radius:50%; background:var(--accent); color:#fff; font-size:38px; display:flex; align-items:center; justify-content:center; }
+  /* phiếu cân in */
+  .ticket { width:760px; background:#fff; border:2px dashed #9aa9a2; border-radius:18px; padding:44px 52px; font-size:30px; box-shadow:0 18px 40px rgba(0,0,0,.08); }
+  .ticket h4 { font-size:34px; text-align:center; letter-spacing:.08em; margin-bottom:22px; }
+  .ticket table { width:100%; border-collapse:collapse; }
+  .ticket td { padding:8px 0; border-bottom:1px solid #e3e8e5; }
+  .ticket td:last-child { text-align:right; font-weight:600; }
+  .ticket .qr { display:flex; gap:28px; align-items:center; margin-top:26px; font-size:24px; color:var(--muted); }
+  .ticket .qr img { width:200px; height:200px; }
+  .chain { font: 26px/1.5 ui-monospace, Menlo, monospace; background:#0f1d17; color:#bfe8cf; border-radius:18px; padding:30px 36px; }
+  .tag { display:inline-block; font-size:26px; padding:8px 18px; border-radius:999px; background:var(--okbg); color:var(--accent2); font-weight:600; }
+  .tag.bad { background:var(--badbg); color:var(--bad); }
+</style>
+</head>
+<body>
+
+<section id="s1">
+  <div class="kicker">Build Station · Winter Challenge · Superteam Vietnam</div>
+  <h1>WeighProof</h1>
+  <p class="lead">Tamper-proof weighbridge tickets on Solana. Every truck weighing gets a fingerprint on chain, so anyone can prove a ticket was never edited.</p>
+  <div class="foot"><span class="brand">WeighProof</span><span>Ngo Thanh Canh · Ho Chi Minh City</span></div>
+</section>
+
+<section id="s2">
+  <div class="kicker">The problem</div>
+  <h2>The weighing ticket decides who gets paid — and anyone with database access can change it.</h2>
+  <div class="row">
+    <div class="box"><div class="num">30 t → 10 t</div><p style="margin-top:18px">A truck is weighed in full and out empty. The difference is what the supplier is paid for.</p></div>
+    <div class="box"><div class="num">+1 t</div><p style="margin-top:18px">Edit one number in the local database and the payment changes. Nobody outside can tell.</p></div>
+    <div class="box"><div class="num">Disputes</div><p style="margin-top:18px">Drivers, suppliers and auditors only see paper. Settling a disagreement means trusting the factory's own records.</p></div>
+  </div>
+  <div class="foot"><span class="brand">WeighProof</span><span>Problem</span></div>
+</section>
+
+<section id="s3">
+  <div class="kicker">How it works</div>
+  <h2>Fingerprint on chain. Data stays private.</h2>
+  <div class="row" style="flex-direction:column; gap:34px; margin-top:56px">
+    <div class="step"><b>1</b><div><h3 style="font-size:40px">Weigh</h3><p style="font-size:30px;color:var(--muted)">After the second weighing, the station builds the ticket record plus a random salt.</p></div></div>
+    <div class="step"><b>2</b><div><h3 style="font-size:40px">Anchor</h3><p style="font-size:30px;color:var(--muted)">It writes only a SHA-256 fingerprint to Solana, signed by the station key. A fraction of a cent per ticket.</p></div></div>
+    <div class="step"><b>3</b><div><h3 style="font-size:40px">Verify</h3><p style="font-size:30px;color:var(--muted)">Anyone scans the QR code on the printed ticket. The browser recomputes the fingerprint and checks it against Solana — no wallet, no login.</p></div></div>
+  </div>
+  <div class="foot"><span class="brand">WeighProof</span><span>Solution</span></div>
+</section>
+
+<section id="s4">
+  <div class="kicker">The printed ticket</div>
+  <div class="row" style="margin-top:20px; align-items:center">
+    <div class="ticket">
+      <h4>WEIGHBRIDGE TICKET</h4>
+      <table>
+        <tr><td>Ticket no.</td><td>DEMO-0001</td></tr>
+        <tr><td>Truck plate</td><td>51C-000.01</td></tr>
+        <tr><td>Product</td><td>Wheat flour (simulated)</td></tr>
+        <tr><td>Gross</td><td>30,120 kg</td></tr>
+        <tr><td>Tare</td><td>10,080 kg</td></tr>
+        <tr><td>Net</td><td>20,040 kg</td></tr>
+      </table>
+      <div class="qr"><img src="../docs/demo/DEMO-0001.png" alt="QR"><span>Scan to verify on Solana.<br>No app or wallet needed.</span></div>
+    </div>
+    <div style="flex:1">
+      <p class="lead" style="margin-top:0">On chain, only this:</p>
+      <div class="chain" style="margin-top:24px">WP1|DEMO-0001|<br>1e98a7e064c7ad8da2fedfdb<br>382ea97b500ab7d84d2caa42<br>b8635914d9346a65</div>
+      <p class="lead" style="font-size:32px">A salted hash. Plates, weights and customers never leave the factory.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">WeighProof</span><span>Demo · simulated data</span></div>
+</section>
+
+<section id="s5">
+  <div class="kicker">Scale</div>
+  <h2>Hundreds of trucks a day? One transaction per batch.</h2>
+  <div class="row">
+    <div class="box"><span class="tag">Batch mode</span><p style="margin-top:22px">The station groups tickets into a Merkle tree and writes only the root to Solana.</p></div>
+    <div class="box"><span class="tag">Per-ticket proof</span><p style="margin-top:22px">Each ticket keeps its own short Merkle proof inside the QR code, so it can still be verified alone.</p></div>
+    <div class="box"><span class="tag bad">Tamper = fail</span><p style="margin-top:22px">Change any field — plate, weight, time — and the proof no longer reaches the root on chain.</p></div>
+  </div>
+  <p class="lead">Tested on devnet: 5 tickets, 1 transaction, every ticket verified.</p>
+  <div class="foot"><span class="brand">WeighProof</span><span>Batch anchoring</span></div>
+</section>
+
+<section id="s6">
+  <div class="kicker">Why me · What's next</div>
+  <h2>I build weighbridge and warehouse systems for a manufacturer in Vietnam.</h2>
+  <div class="row">
+    <div class="box"><h3>Built so far</h3><p>Fingerprint + salt, devnet anchoring, QR receipts, browser verifier, batch mode, station registry.</p></div>
+    <div class="box"><h3>Next 6 weeks</h3><p>Hook into a live weighbridge app, mobile-first verifier, station key management, pilot with a real factory.</p></div>
+    <div class="box"><h3>Ask</h3><p>Mentors on Solana program design and on selling trust tools to factories and logistics companies.</p></div>
+  </div>
+  <div class="foot"><span class="brand">WeighProof</span><span>github.com/ngothanhcanh/weighproof</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+ "ticketNo": "DEMO-0006",
+ "station": "DEMO-STATION-01",
+ "plate": "51C-000.06",
+ "product": "Palm oil (simulated)",
+ "gross": 22386,
+ "tare": 9266,
+ "net": 13120,
+ "unit": "kg",
+ "timeIn": "2026-12-08T12:05:00+07:00",
+ "timeOut": "2026-12-08T12:40:00+07:00"
+}

@@ -1,0 +1,12 @@
+{
+ "ticketNo": "DEMO-0004",
+ "station": "DEMO-STATION-01",
+ "plate": "51C-000.04",
+ "product": "Instant noodles cartons (simulated)",
+ "gross": 18924,
+ "tare": 8844,
+ "net": 10080,
+ "unit": "kg",
+ "timeIn": "2026-12-08T10:05:00+07:00",
+ "timeOut": "2026-12-08T10:40:00+07:00"
+}
