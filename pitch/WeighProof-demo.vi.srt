@@ -1,0 +1,111 @@
+1
+00:00:00,700 --> 00:00:03,315
+Đây là WeighProof: phiếu cân mà tài xế,
+
+2
+00:00:03,315 --> 00:00:06,935
+nhà cung cấp và kiểm toán tự kiểm tra bằng điện thoại,
+
+3
+00:00:06,935 --> 00:00:08,410
+không cần tin nhà máy.
+
+4
+00:00:09,810 --> 00:00:13,995
+Ở nhà máy, phiếu cân quyết định trả nhà cung cấp bao nhiêu tiền.
+
+5
+00:00:13,995 --> 00:00:17,133
+Nhưng phiếu nằm trong cơ sở dữ liệu của nhà máy,
+
+6
+00:00:17,133 --> 00:00:20,075
+ai có quyền đều sửa được số sau khi xe đã đi.
+
+7
+00:00:20,075 --> 00:00:24,260
+Cân gian là chuyện có thật, và sửa dữ liệu là một cách gian lận.
+
+8
+00:00:25,660 --> 00:00:31,077
+Lớn cỡ nào? Năm 2025 Việt Nam nhập 5,45 triệu tấn lúa mì,
+
+9
+00:00:31,077 --> 00:00:37,728
+trị giá 1,46 tỷ USD. Chỉ lệch 0,1% đã là khoảng 1,5 triệu USD mỗi năm,
+
+10
+00:00:37,728 --> 00:00:43,620
+riêng lúa mì. WeighProof tốn mỗi trạm khoảng 0,04 SOL một năm.
+
+11
+00:00:45,020 --> 00:00:47,812
+WeighProof giải quyết việc này. Sau mỗi lần cân,
+
+12
+00:00:47,812 --> 00:00:51,478
+trạm ghi dấu vân tay (có muối ngẫu nhiên) của phiếu lên Solana,
+
+13
+00:00:51,478 --> 00:00:54,910
+ký bằng khoá riêng của trạm. Dữ liệu gốc không rời nhà máy.
+
+14
+00:00:56,310 --> 00:01:01,159
+Phiếu in có mã QR. Quét mã, trình duyệt đối chiếu phiếu với Solana.
+
+15
+00:01:01,159 --> 00:01:03,620
+Không cần ví, không cần đăng nhập.
+
+16
+00:01:05,020 --> 00:01:08,796
+Đây là phiếu đã ghi trên devnet. Dấu vân tay khớp,
+
+17
+00:01:08,796 --> 00:01:11,590
+chữ ký đúng của trạm cân. Phiếu thật.
+
+18
+00:01:12,990 --> 00:01:16,004
+Giờ có người cộng thêm 1 tấn vào khối lượng hàng.
+
+19
+00:01:16,004 --> 00:01:19,880
+Dấu vân tay không còn khớp, nên WeighProof báo phiếu đã bị sửa.
+
+20
+00:01:21,280 --> 00:01:24,100
+Trang còn chỉ ra đúng ô bị sửa.
+
+21
+00:01:25,500 --> 00:01:30,708
+Ai cũng xem được bản ghi trên Solana Explorer. Phí 5.000 lamport,
+
+22
+00:01:30,708 --> 00:01:31,990
+chưa tới một xu.
+
+23
+00:01:33,390 --> 00:01:39,084
+Trạm đông xe thì chế độ lô gom nhiều phiếu vào một giao dịch bằng cây Merkle,
+
+24
+00:01:39,084 --> 00:01:41,450
+từng phiếu vẫn tự kiểm tra được.
+
+25
+00:01:42,850 --> 00:01:47,480
+Tôi làm hệ thống trạm cân và kho cho một nhà máy ở Việt Nam.
+
+26
+00:01:47,480 --> 00:01:51,646
+Tiếp theo: nối WeighProof vào trạm cân thật, chạy thử,
+
+27
+00:01:51,646 --> 00:01:54,270
+rồi mở rộng sang kho thuê. Cảm ơn.
+
+28
+00:01:52,770 --> 00:01:54,970
+Giọng đọc tổng hợp. Demo dùng phiếu giả lập trên Solana devnet.

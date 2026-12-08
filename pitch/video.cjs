@@ -22,6 +22,22 @@ const SCENES = [
   ['s6.png', 'I build weighbridge and warehouse systems for a manufacturer in Vietnam. Next, I will connect WeighProof to a live weighbridge, run a pilot, and then bring it to third-party warehouses. Thank you.'],
 ];
 
+// Phụ đề tiếng Việt (dòng vàng dưới dòng tiếng Anh), cùng thứ tự với SCENES
+const VI = [
+  'Đây là WeighProof: phiếu cân mà tài xế, nhà cung cấp và kiểm toán tự kiểm tra bằng điện thoại, không cần tin nhà máy.',
+  'Ở nhà máy, phiếu cân quyết định trả nhà cung cấp bao nhiêu tiền. Nhưng phiếu nằm trong cơ sở dữ liệu của nhà máy, ai có quyền đều sửa được số sau khi xe đã đi. Cân gian là chuyện có thật, và sửa dữ liệu là một cách gian lận.',
+  'Lớn cỡ nào? Năm 2025 Việt Nam nhập 5,45 triệu tấn lúa mì, trị giá 1,46 tỷ USD. Chỉ lệch 0,1% đã là khoảng 1,5 triệu USD mỗi năm, riêng lúa mì. WeighProof tốn mỗi trạm khoảng 0,04 SOL một năm.',
+  'WeighProof giải quyết việc này. Sau mỗi lần cân, trạm ghi dấu vân tay (có muối ngẫu nhiên) của phiếu lên Solana, ký bằng khoá riêng của trạm. Dữ liệu gốc không rời nhà máy.',
+  'Phiếu in có mã QR. Quét mã, trình duyệt đối chiếu phiếu với Solana. Không cần ví, không cần đăng nhập.',
+  'Đây là phiếu đã ghi trên devnet. Dấu vân tay khớp, chữ ký đúng của trạm cân. Phiếu thật.',
+  'Giờ có người cộng thêm 1 tấn vào khối lượng hàng. Dấu vân tay không còn khớp, nên WeighProof báo phiếu đã bị sửa.',
+  'Trang còn chỉ ra đúng ô bị sửa.',
+  'Ai cũng xem được bản ghi trên Solana Explorer. Phí 5.000 lamport, chưa tới một xu.',
+  'Trạm đông xe thì chế độ lô gom nhiều phiếu vào một giao dịch bằng cây Merkle, từng phiếu vẫn tự kiểm tra được.',
+  'Tôi làm hệ thống trạm cân và kho cho một nhà máy ở Việt Nam. Tiếp theo: nối WeighProof vào trạm cân thật, chạy thử, rồi mở rộng sang kho thuê. Cảm ơn.',
+];
+if (VI.length !== SCENES.length) throw new Error('VI phải khớp số cảnh');
+
 const dur = f => { const m = /Duration: (\d+):(\d+):([\d.]+)/.exec(spawnSync(FF, ['-hide_banner', '-i', f], { encoding: 'utf8' }).stderr); return m ? +m[1] * 3600 + +m[2] * 60 + +m[3] : 0; };
 const ts = s => { const ms = Math.round(s * 1000); const h = String(Math.floor(ms / 3600000)).padStart(2, '0'), m = String(Math.floor(ms / 60000) % 60).padStart(2, '0'), x = String(Math.floor(ms / 1000) % 60).padStart(2, '0'); return `${h}:${m}:${x},${String(ms % 1000).padStart(3, '0')}`; };
 
@@ -34,12 +50,13 @@ const cues = (text, start, d) => {
 };
 
 fs.rmSync(WORK, { recursive: true, force: true }); fs.mkdirSync(WORK, { recursive: true });
-let t = 0; const srt = [], clips = [];
+let t = 0; const srt = [], srtVi = [], clips = [];
 SCENES.forEach(([img, text, sub], i) => {
   const aiff = path.join(WORK, `a${i}.aiff`);
   execFileSync('say', ['-v', VOICE, '-r', RATE, '-o', aiff, text]);
   const ad = dur(aiff), d = ad + PAD * 2;
   srt.push(...cues(sub || text, t + PAD, ad)); // sub: phụ đề viết số khi lời đọc phải đọc thành chữ
+  srtVi.push(...cues(VI[i], t + PAD, ad));
   const frames = Math.round(d * FPS), clip = path.join(WORK, `c${i}.mp4`);
   // phóng nhẹ 1.00 → 1.05 suốt cảnh; giọng chèn sau PAD giây
   execFileSync(FF, ['-y', '-hide_banner', '-loglevel', 'error', '-loop', '1', '-i', path.join(IMG, img), '-i', aiff,
@@ -49,12 +66,19 @@ SCENES.forEach(([img, text, sub], i) => {
   console.log(`cảnh ${i + 1}/${SCENES.length} ${d.toFixed(1)}s`);
 });
 srt.push({ s: t - 2.2, e: t, l: 'Narration: synthesized voice. Demo uses simulated tickets on Solana devnet.' });
+srtVi.push({ s: t - 2.2, e: t, l: 'Giọng đọc tổng hợp. Demo dùng phiếu giả lập trên Solana devnet.' });
+const srtViFile = path.join(__dirname, 'WeighProof-demo.vi.srt');
+const toSrt = list => list.map((c, i) => `${i + 1}\n${ts(c.s)} --> ${ts(c.e)}\n${c.l}\n`).join('\n');
+fs.writeFileSync(srtViFile, toSrt(srtVi));
 const srtFile = path.join(__dirname, 'WeighProof-demo.srt');
-fs.writeFileSync(srtFile, srt.map((c, i) => `${i + 1}\n${ts(c.s)} --> ${ts(c.e)}\n${c.l}\n`).join('\n'));
+fs.writeFileSync(srtFile, toSrt(srt));
 fs.writeFileSync(path.join(WORK, 'list.txt'), clips.map(c => `file '${c}'`).join('\n'));
 const joined = path.join(WORK, 'joined.mp4');
 execFileSync(FF, ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(WORK, 'list.txt'), '-c', 'copy', joined]);
 const out = path.join(__dirname, 'WeighProof-demo.mp4');
-const style = 'FontName=Helvetica Neue,FontSize=15,PrimaryColour=&H00FFFFFF,BackColour=&H99000000,BorderStyle=4,Outline=0,Shadow=0,MarginV=28';
-execFileSync(FF, ['-y', '-hide_banner', '-loglevel', 'error', '-i', joined, '-vf', `subtitles=${srtFile}:fontsdir=/System/Library/Fonts:force_style='${style}'`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-c:a', 'copy', '-movflags', '+faststart', out]);
+// Anh trắng ở trên, Việt vàng ở dưới; Arial (Supplemental) có đủ dấu tiếng Việt
+const base = 'FontName=Arial,FontSize=14,BackColour=&H1A000000,BorderStyle=4,Outline=0,Shadow=0';
+const style = `${base},PrimaryColour=&H00FFFFFF,MarginV=52`, styleVi = `${base},PrimaryColour=&H0000E6FF,MarginV=18`;
+const FONTS = '/System/Library/Fonts/Supplemental';
+execFileSync(FF, ['-y', '-hide_banner', '-loglevel', 'error', '-i', joined, '-vf', `subtitles=${srtFile}:fontsdir=${FONTS}:force_style='${style}',subtitles=${srtViFile}:fontsdir=${FONTS}:force_style='${styleVi}'`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-c:a', 'copy', '-movflags', '+faststart', out]);
 console.log(`Xong: ${out} (${t.toFixed(1)} giây, ${(fs.statSync(out).size / 1e6).toFixed(1)} MB)`);
