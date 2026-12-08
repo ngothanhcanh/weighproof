@@ -5,6 +5,13 @@ Tamper-proof weighbridge tickets on Solana. Built for Superteam Vietnam — Buil
 ## Problem
 In factories, the truck weighing ticket decides how much a supplier is paid and how much goods leave the gate. Tickets live in a local database that staff can edit, so weight disputes are common and hard to settle.
 
+## Why it matters
+- Vietnam imported **5.45 million tonnes of wheat in 2025 (US$1.46 billion)** — every tonne crosses a weighbridge ([Vietnam Customs via Báo Lâm Đồng](https://baolamdong.vn/viet-nam-nhap-khau-hon-545-trieu-tan-lua-mi-nam-2025-chi-gan-146-ty-usd-428519.html)).
+- A gap of just **0.1%** on that wheat is about **US$1.5 million a year** (illustrative, conservative assumption — there is no public figure for weighbridge losses in Vietnam).
+- Rigged scales are a known problem ([VnExpress](https://vnexpress.net/diem-mat-lo-do-can-gian-o-tp-hcm-2732463.html)); Mettler Toledo lists altering data among the ways to cheat at a truck scale ([guide](https://www.mt.com/au/en/home/library/stories/transport-logistics/combat-fraud-at-the-truck-scale.html)).
+- WeighProof costs a station about **0.04 SOL a year** with one batch transaction an hour.
+- Same engine fits sugarcane, cassava, coffee, rice, scrap steel — and next, third-party warehouses.
+
 ## How it works
 1. When a truck finishes weighing, the station builds a canonical record (ticket no., station, plate, product, gross/tare/net, times) plus a random 16-byte salt.
 2. It writes `WP1|<ticketNo>|<sha256>` to Solana with the Memo program, signed by the station's key. Only the fingerprint goes on chain — never the raw data. The salt stops anyone from guessing ticket contents from the public hash.

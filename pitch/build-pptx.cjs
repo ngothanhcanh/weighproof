@@ -45,24 +45,42 @@ pres.addSection({ title: 'Opening' });
 let s = pres.addSlide({ masterName: 'WP_DARK', sectionTitle: 'Opening' });
 s.addText('BUILD STATION · WINTER CHALLENGE · SUPERTEAM VIETNAM', { x: 0.7, y: 1.6, w: 11.9, h: 0.4, fontSize: 14, bold: true, color: C.accent3, charSpacing: 2, isTextBox: true, margin: 0 });
 s.addText('WeighProof', { x: 0.7, y: 2.1, w: 11.9, h: 1.3, fontSize: 60, bold: true, color: C.background1, isTextBox: true, margin: 0 });
-s.addText('Tamper-proof weighbridge tickets on Solana. Every truck weighing gets a fingerprint on chain, so anyone can prove a ticket was never edited.', { x: 0.7, y: 3.55, w: 9.6, h: 1.3, fontSize: 22, color: C.background1, isTextBox: true, margin: 0, valign: 'top' });
+s.addText('Weighbridge tickets that drivers, suppliers and auditors can check with a phone, with no need to trust the factory.', { x: 0.7, y: 3.55, w: 9.6, h: 1.3, fontSize: 22, color: C.background1, isTextBox: true, margin: 0, valign: 'top' });
 s.addText('Ngo Thanh Canh · Ho Chi Minh City', { x: 0.7, y: 5.6, w: 8, h: 0.4, fontSize: 16, color: C.accent3, isTextBox: true, margin: 0 });
-notes(s, 'Hello, I am Canh. This is WeighProof: tamper-proof weighbridge tickets on Solana.', 'Xin chào, tôi là Cảnh. Đây là WeighProof: phiếu cân không thể sửa, lưu dấu vân tay trên Solana.');
+notes(s, 'Hello, I am Canh. This is WeighProof: weighbridge tickets that drivers, suppliers and auditors can check with a phone, without having to trust the factory.', 'Xin chào, tôi là Cảnh. Đây là WeighProof: phiếu cân mà tài xế, nhà cung cấp và kiểm toán tự kiểm tra bằng điện thoại, không cần tin nhà máy.');
 
 // 2 — Vấn đề
 pres.addSection({ title: 'Problem' });
 s = pres.addSlide({ masterName: 'WP_CONTENT', sectionTitle: 'Problem' });
-head(s, 'THE PROBLEM', 'The weighing ticket decides who gets paid, and anyone with database access can change it');
-[['30 t → 10 t', 'A truck is weighed full on the way in and empty on the way out. The difference is what the supplier is paid for.'],
- ['+1 t', 'Edit one number in the local database and the payment changes. Nobody outside the factory can tell.'],
- ['Disputes', 'Drivers, suppliers and auditors only see paper, so settling a disagreement means trusting the factory\'s own records.']].forEach(([big, txt], i) => {
+head(s, 'THE PROBLEM', 'The weighing ticket decides who gets paid, and nobody outside the factory can check it');
+[['Money', 'Suppliers are paid, and goods leave the gate, by the tonnes printed on the ticket.'],
+ ['Editable', 'Tickets live in the factory\'s own database. Anyone with access can change a number after the truck has gone.'],
+ ['Real', 'Rigged scales are a known problem in Vietnam. Mettler Toledo\'s truck-scale fraud guide lists altering data as one way to cheat.']].forEach(([big, txt], i) => {
   const x = 0.7 + i * 4.07;
   card(s, x, 2.75, 3.75, 3.6, `problem-card-${i + 1}`);
   s.addText(big, { x: x + 0.35, y: 3.05, w: 3.1, h: 0.9, fontSize: 36, bold: true, color: i === 1 ? C.accent2 : C.text2, isTextBox: true, margin: 0 });
   s.addText(txt, { x: x + 0.35, y: 4.05, w: 3.1, h: 2.0, fontSize: 16, color: C.accent5, isTextBox: true, margin: 0, valign: 'top' });
 });
-notes(s, 'In a factory, the weighing ticket decides how much a supplier is paid. But it lives in a local database, and anyone with access can change a number. Outsiders cannot tell.',
-  'Ở nhà máy, phiếu cân quyết định trả nhà cung cấp bao nhiêu tiền. Nhưng phiếu nằm trong cơ sở dữ liệu nội bộ, ai có quyền đều sửa được số, người ngoài không biết.');
+s.addText('Sources: VnExpress (rigged scales in Ho Chi Minh City); Mettler Toledo, "Combat fraud at the truck scale".', { x: 0.7, y: 6.45, w: 11.4, h: 0.3, fontSize: 11, color: C.accent5, isTextBox: true, margin: 0 });
+notes(s, 'In a factory, the weighing ticket decides how much a supplier is paid. But it lives in the factory\'s own database, and anyone with access can change a number after the truck has gone. Rigged scales are a known problem, and altering data is one way to cheat.',
+  'Ở nhà máy, phiếu cân quyết định trả nhà cung cấp bao nhiêu tiền. Nhưng phiếu nằm trong cơ sở dữ liệu của nhà máy, ai có quyền đều sửa được số sau khi xe đã đi. Cân gian là chuyện có thật, và sửa dữ liệu là một cách gian lận.');
+
+// 2b — Giá trị
+pres.addSection({ title: 'Value' });
+s = pres.addSlide({ masterName: 'WP_CONTENT', sectionTitle: 'Value' });
+head(s, 'HOW BIG', 'Every tonne that is bought or sold passes a weighbridge');
+[['5.45 Mt', 'Wheat Vietnam imported in 2025, worth US$1.46 billion. Every tonne is weighed.'],
+ ['$1.5 M', 'A gap of just 0.1% on that wheat is about US$1.5 million a year.'],
+ ['0.04 SOL', 'About what WeighProof costs a station per year, with one batch transaction an hour.']].forEach(([big, txt], i) => {
+  const x = 0.7 + i * 4.07;
+  card(s, x, 2.45, 3.75, 2.9, `value-card-${i + 1}`);
+  s.addText(big, { x: x + 0.35, y: 2.75, w: 3.1, h: 0.9, fontSize: 40, bold: true, color: i === 1 ? C.accent2 : C.text2, isTextBox: true, margin: 0 });
+  s.addText(txt, { x: x + 0.35, y: 3.75, w: 3.1, h: 1.4, fontSize: 16, color: C.accent5, isTextBox: true, margin: 0, valign: 'top' });
+});
+s.addText('Wheat is one commodity. Sugarcane, cassava, coffee, rice and scrap steel are all paid by the tonne, and warehouses are next.', { x: 0.7, y: 5.6, w: 11.9, h: 0.7, fontSize: 18, color: C.text1, isTextBox: true, margin: 0, valign: 'top' });
+s.addText('Wheat data: Vietnam Customs 2025 (via baolamdong.vn). 0.1% is an illustrative, conservative assumption. Cost: 24 × 365 × 0.000005 SOL.', { x: 0.7, y: 6.45, w: 11.4, h: 0.3, fontSize: 11, color: C.accent5, isTextBox: true, margin: 0 });
+notes(s, 'How big is this? Vietnam imported 5.45 million tonnes of wheat in 2025, worth 1.46 billion dollars. A gap of just 0.1 percent is about 1.5 million dollars a year, on wheat alone. WeighProof costs a station about 0.04 SOL a year.',
+  'Lớn cỡ nào? Năm 2025 Việt Nam nhập 5,45 triệu tấn lúa mì, trị giá 1,46 tỷ USD. Chỉ cần lệch 0,1% là khoảng 1,5 triệu USD mỗi năm, riêng lúa mì. WeighProof tốn mỗi trạm khoảng 0,04 SOL một năm.');
 
 // 3 — Cách làm
 pres.addSection({ title: 'Solution' });
@@ -115,7 +133,7 @@ s = pres.addSlide({ masterName: 'WP_DARK', sectionTitle: 'Close' });
 s.addText('WHY ME · WHAT\'S NEXT', { x: 0.7, y: 0.75, w: 11.9, h: 0.4, fontSize: 14, bold: true, color: C.accent3, charSpacing: 2, isTextBox: true, margin: 0 });
 s.addText('I build weighbridge and warehouse systems for a manufacturer in Vietnam', { x: 0.7, y: 1.2, w: 11.9, h: 1.3, fontSize: 34, bold: true, color: C.background1, isTextBox: true, margin: 0, valign: 'top' });
 [['Built so far', 'Salted fingerprints, devnet anchoring, QR receipts, browser verifier, batch mode, station registry.'],
- ['Next 6 weeks', 'Hook into a live weighbridge app, mobile-first verifier, station key management, pilot with a real factory.'],
+ ['Next 6 weeks', 'Hook into a live weighbridge app, mobile-first verifier, station key management, pilot with a real factory. Then: third-party warehouses.'],
  ['Ask', 'Mentors on Solana program design and on selling trust tools to factories and logistics companies.']].forEach(([h, txt], i) => {
   const x = 0.7 + i * 4.07;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 3.0, w: 3.75, h: 3.0, rectRadius: 0.12, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: `close-card-${i + 1}` });
@@ -123,8 +141,8 @@ s.addText('I build weighbridge and warehouse systems for a manufacturer in Vietn
   s.addText(txt, { x: x + 0.35, y: 3.9, w: 3.1, h: 1.9, fontSize: 16, color: C.background1, isTextBox: true, margin: 0, valign: 'top' });
 });
 s.addText('github.com/ngothanhcanh/weighproof', { x: 0.7, y: 6.3, w: 8, h: 0.4, fontSize: 14, color: C.accent3, isTextBox: true, margin: 0 });
-notes(s, 'I build weighbridge and warehouse systems for a manufacturer in Vietnam. Next, I will connect WeighProof to a live weighbridge and run a pilot. Thank you.',
-  'Tôi làm hệ thống trạm cân và kho cho một nhà máy ở Việt Nam. Bước tiếp theo: nối WeighProof vào trạm cân thật và chạy thử. Cảm ơn.');
+notes(s, 'I build weighbridge and warehouse systems for a manufacturer in Vietnam. Next, I will connect WeighProof to a live weighbridge, run a pilot, and then bring it to third-party warehouses. Thank you.',
+  'Tôi làm hệ thống trạm cân và kho cho một nhà máy ở Việt Nam. Bước tiếp theo: nối WeighProof vào trạm cân thật, chạy thử, rồi mở rộng sang kho thuê (3PL). Cảm ơn.');
 
 (async () => {
   await pres.writeFile({ fileName: OUT });

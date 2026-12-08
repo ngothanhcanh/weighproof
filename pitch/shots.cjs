@@ -8,7 +8,7 @@ const done = p => p.waitForFunction(() => !document.getElementById('verdict').cl
   const b = await chromium.launch({ channel: 'chrome', headless: true });
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   await p.goto('file://' + path.join(__dirname, 'deck.html'));
-  for (const id of ['s1', 's2', 's3', 's4', 's5', 's6']) await (await p.$('#' + id)).screenshot({ path: path.join(OUT, id + '.png') });
+  for (const id of ['s1', 's2', 'sv', 's3', 's4', 's5', 's6']) await (await p.$('#' + id)).screenshot({ path: path.join(OUT, id + '.png') });
   // Ứng dụng: phóng to 1.5 lần cho dễ đọc trong video
   const a = await b.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 });
   const url = f => { const u = fs.readFileSync(path.join(ROOT, 'receipts', f), 'utf8').trim(); return 'file://' + path.join(ROOT, 'docs', 'verify.html') + u.slice(u.indexOf('#')); };

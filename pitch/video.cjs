@@ -8,8 +8,10 @@ const VOICE = process.env.VOICE || 'Samantha', RATE = process.env.RATE || '172';
 const PAD = 0.7, FPS = 30;
 
 const SCENES = [
-  ['s1.png', 'This is WeighProof: tamper-proof weighbridge tickets on Solana.'],
-  ['s2.png', 'In a factory, the weighing ticket decides how much a supplier is paid. But it lives in a local database, and anyone with access can change a number. Outsiders cannot tell.'],
+  ['s1.png', 'This is WeighProof: weighbridge tickets that drivers, suppliers and auditors can check with a phone, without having to trust the factory.'],
+  ['s2.png', 'In a factory, the weighing ticket decides how much a supplier is paid. But it lives in the factory\'s own database, and anyone with access can change a number after the truck has gone. Rigged scales are a known problem, and altering data is one way to cheat.'],
+  ['sv.png', 'How big is this? Vietnam imported five point four five million tonnes of wheat in 2025, worth one point four six billion dollars. A gap of just zero point one percent is about one and a half million dollars a year, on wheat alone. WeighProof costs a station about four hundredths of a SOL a year.',
+    'How big is this? Vietnam imported 5.45 million tonnes of wheat in 2025, worth $1.46 billion. A gap of just 0.1% is about $1.5 million a year, on wheat alone. WeighProof costs a station about 0.04 SOL a year.'],
   ['s3.png', 'WeighProof fixes this. After each weighing, the station writes a salted fingerprint of the ticket to Solana, signed by its own key. The raw data never leaves the factory.'],
   ['s4.png', 'The printed ticket carries a QR code. Scan it, and the browser checks the ticket against Solana. No wallet, no login.'],
   ['app-ok.png', 'Here is a ticket recorded on devnet. The fingerprint matches, and the signature belongs to the station. Authentic.'],
@@ -17,15 +19,15 @@ const SCENES = [
   ['app-bad-field.png', 'It also shows exactly which field was changed.'],
   ['explorer.png', 'Anyone can inspect the record on the Solana explorer. It cost five thousand lamports, a fraction of a cent.'],
   ['s5.png', 'For busy stations, batch mode puts many tickets into one transaction with a Merkle tree, and every ticket can still be verified on its own.'],
-  ['s6.png', 'I build weighbridge and warehouse systems for a manufacturer in Vietnam. Next, I will connect WeighProof to a live weighbridge and run a pilot. Thank you.'],
+  ['s6.png', 'I build weighbridge and warehouse systems for a manufacturer in Vietnam. Next, I will connect WeighProof to a live weighbridge, run a pilot, and then bring it to third-party warehouses. Thank you.'],
 ];
 
 const dur = f => { const m = /Duration: (\d+):(\d+):([\d.]+)/.exec(spawnSync(FF, ['-hide_banner', '-i', f], { encoding: 'utf8' }).stderr); return m ? +m[1] * 3600 + +m[2] * 60 + +m[3] : 0; };
 const ts = s => { const ms = Math.round(s * 1000); const h = String(Math.floor(ms / 3600000)).padStart(2, '0'), m = String(Math.floor(ms / 60000) % 60).padStart(2, '0'), x = String(Math.floor(ms / 1000) % 60).padStart(2, '0'); return `${h}:${m}:${x},${String(ms % 1000).padStart(3, '0')}`; };
 
-// Tách câu dài thành dòng phụ đề ≤ 70 ký tự, thời gian theo tỉ lệ ký tự.
+// Tách câu dài thành dòng phụ đề ≤ 70 ký tự (chỉ cắt ở dấu câu có khoảng trắng sau, để giữ 5.45 / 0.1%), thời gian theo tỉ lệ ký tự.
 const cues = (text, start, d) => {
-  const parts = text.match(/[^.,:]+[.,:]?/g).map(s => s.trim()).filter(Boolean), lines = [];
+  const parts = text.split(/(?<=[.,:])\s+/).map(s => s.trim()).filter(Boolean), lines = [];
   for (const p of parts) { const l = lines[lines.length - 1]; if (l && (l + ' ' + p).length <= 70) lines[lines.length - 1] = l + ' ' + p; else lines.push(p); }
   const total = lines.reduce((a, l) => a + l.length, 0); let t = start;
   return lines.map(l => { const e = t + d * l.length / total; const c = { s: t, e, l }; t = e; return c; });
@@ -33,11 +35,11 @@ const cues = (text, start, d) => {
 
 fs.rmSync(WORK, { recursive: true, force: true }); fs.mkdirSync(WORK, { recursive: true });
 let t = 0; const srt = [], clips = [];
-SCENES.forEach(([img, text], i) => {
+SCENES.forEach(([img, text, sub], i) => {
   const aiff = path.join(WORK, `a${i}.aiff`);
   execFileSync('say', ['-v', VOICE, '-r', RATE, '-o', aiff, text]);
   const ad = dur(aiff), d = ad + PAD * 2;
-  srt.push(...cues(text, t + PAD, ad));
+  srt.push(...cues(sub || text, t + PAD, ad)); // sub: phụ đề viết số khi lời đọc phải đọc thành chữ
   const frames = Math.round(d * FPS), clip = path.join(WORK, `c${i}.mp4`);
   // phóng nhẹ 1.00 → 1.05 suốt cảnh; giọng chèn sau PAD giây
   execFileSync(FF, ['-y', '-hide_banner', '-loglevel', 'error', '-loop', '1', '-i', path.join(IMG, img), '-i', aiff,

@@ -39,19 +39,31 @@
 <section id="s1">
   <div class="kicker">Build Station · Winter Challenge · Superteam Vietnam</div>
   <h1>WeighProof</h1>
-  <p class="lead">Tamper-proof weighbridge tickets on Solana. Every truck weighing gets a fingerprint on chain, so anyone can prove a ticket was never edited.</p>
+  <p class="lead">Weighbridge tickets that drivers, suppliers and auditors can check with a phone — no need to trust the factory.</p>
   <div class="foot"><span class="brand">WeighProof</span><span>Ngo Thanh Canh · Ho Chi Minh City</span></div>
 </section>
 
 <section id="s2">
   <div class="kicker">The problem</div>
-  <h2>The weighing ticket decides who gets paid — and anyone with database access can change it.</h2>
+  <h2>The weighing ticket decides who gets paid — and nobody outside the factory can check it.</h2>
   <div class="row">
-    <div class="box"><div class="num">30 t → 10 t</div><p style="margin-top:18px">A truck is weighed in full and out empty. The difference is what the supplier is paid for.</p></div>
-    <div class="box"><div class="num">+1 t</div><p style="margin-top:18px">Edit one number in the local database and the payment changes. Nobody outside can tell.</p></div>
-    <div class="box"><div class="num">Disputes</div><p style="margin-top:18px">Drivers, suppliers and auditors only see paper. Settling a disagreement means trusting the factory's own records.</p></div>
+    <div class="box"><div class="num">Money</div><p style="margin-top:18px">Suppliers are paid, and goods leave the gate, by the tonnes printed on the ticket.</p></div>
+    <div class="box"><div class="num">Editable</div><p style="margin-top:18px">Tickets live in the factory's own database. Anyone with access can change a number after the truck has gone.</p></div>
+    <div class="box"><div class="num">Real</div><p style="margin-top:18px">Rigged scales are a known problem in Vietnam. Mettler Toledo's truck-scale fraud guide lists altering data as one way to cheat.</p></div>
   </div>
-  <div class="foot"><span class="brand">WeighProof</span><span>Problem</span></div>
+  <div class="foot"><span class="brand">WeighProof</span><span>Problem · sources: VnExpress, Mettler Toledo</span></div>
+</section>
+
+<section id="sv">
+  <div class="kicker">How big</div>
+  <h2>Every tonne that is bought or sold passes a weighbridge.</h2>
+  <div class="row">
+    <div class="box"><div class="num">5.45 Mt</div><p style="margin-top:18px">Wheat Vietnam imported in 2025, worth US$1.46 billion. Every tonne is weighed.</p></div>
+    <div class="box"><div class="num" style="color:var(--bad)">$1.5 M</div><p style="margin-top:18px">A gap of just 0.1% on that wheat — about US$1.5 million a year.</p></div>
+    <div class="box"><div class="num" style="white-space:nowrap">0.04 SOL</div><p style="margin-top:18px">About what WeighProof costs a station per year, with one batch transaction an hour.</p></div>
+  </div>
+  <p class="lead" style="font-size:32px">Wheat is one commodity. Sugarcane, cassava, coffee, rice and scrap steel are all paid by the tonne — and warehouses are next.</p>
+  <div class="foot"><span class="brand">WeighProof</span><span>Wheat data: Vietnam Customs 2025 · 0.1% is an illustrative, conservative assumption</span></div>
 </section>
 
 <section id="s3">
@@ -106,7 +118,7 @@
   <h2>I build weighbridge and warehouse systems for a manufacturer in Vietnam.</h2>
   <div class="row">
     <div class="box"><h3>Built so far</h3><p>Fingerprint + salt, devnet anchoring, QR receipts, browser verifier, batch mode, station registry.</p></div>
-    <div class="box"><h3>Next 6 weeks</h3><p>Hook into a live weighbridge app, mobile-first verifier, station key management, pilot with a real factory.</p></div>
+    <div class="box"><h3>Next 6 weeks</h3><p>Hook into a live weighbridge app, mobile-first verifier, station key management, pilot with a real factory. Then: third-party warehouses.</p></div>
     <div class="box"><h3>Ask</h3><p>Mentors on Solana program design and on selling trust tools to factories and logistics companies.</p></div>
   </div>
   <div class="foot"><span class="brand">WeighProof</span><span>github.com/ngothanhcanh/weighproof</span></div>
